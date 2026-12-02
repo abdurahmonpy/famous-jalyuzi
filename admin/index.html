@@ -68,7 +68,16 @@ input[type=checkbox]{width:auto}
 .gi input{border:0;border-top:1px solid #eee7d8;border-radius:0;font-size:13px}
 .gi .acts{padding:6px;justify-content:space-between}
 .vpv{width:120px;aspect-ratio:9/16;flex:none;position:relative;overflow:hidden;border-radius:10px;background:#111}
-.vpv iframe{position:absolute;left:-21.11%;top:-56px;width:142.22%;height:calc(100% + 476px);border:0;pointer-events:none}
+.vpv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.pimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.pimg{border:1px solid #eee7d8;border-radius:8px;overflow:hidden;background:#faf8f3}
+.pimg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pimg .acts{padding:4px;justify-content:space-between;gap:2px}
+.pimg .btn--sm{padding:3px 6px;font-size:12px}
+.pvids{display:grid;gap:6px}
+.pvid{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid #eee7d8;border-radius:8px;background:#faf8f3;font-size:13px}
+.pvid span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{display:inline-block;background:var(--cream);color:var(--green);border-radius:999px;padding:2px 7px;font-size:11px;font-weight:700;margin-left:4px}
 .err{color:var(--red);font-size:13px;font-weight:600;min-height:1em}
 @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.hide-sm{display:none}}
 </style>
@@ -92,8 +101,9 @@ input[type=checkbox]{width:auto}
   <button class="tab" data-tab="cats">Toifalar</button>
   <button class="tab" data-tab="gal">Ishlarimiz (rasmlar)</button>
   <button class="tab" data-tab="info">O'rnatish va hududlar</button>
-  <button class="tab" data-tab="vids">Instagram videolar</button>
-  <button class="tab" data-tab="set">Sozlamalar</button>
+  <button class="tab" data-tab="vids">Videolar</button>
+  <button class="tab" data-tab="txt">Sayt matnlari</button>
+  <button class="tab" data-tab="set">Sozlamalar va rasmlar</button>
 </div>
 
 <div class="panel">
@@ -114,12 +124,12 @@ input[type=checkbox]{width:auto}
   <section class="box" data-p="vids" hidden>
     <form class="form" id="vForm">
       <div class="g2">
-        <label>Instagram havolasi (Reels yoki post)<input id="vUrl" placeholder="https://www.instagram.com/reel/XXXXXXXX/" required></label>
+        <label>Video havolasi (Instagram, YouTube yoki MP4)<input id="vUrl" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/..." required></label>
         <label>Sarlavha (ixtiyoriy)<input id="vTitle" placeholder="Masalan: Plisse o'rnatish"></label>
       </div>
       <div><button class="btn btn--green">+ Video qo'shish</button> <span class="err" id="vErr"></span></div>
     </form>
-    <p class="muted">Instagram'da videoni oching → “…” → <b>Havolani nusxalash</b> → shu yerga qo'ying. Saytda faqat videoning o'zi chiqadi (Instagram sarlavhasi va izohlarsiz). Sahifa ochiq (public) bo'lishi kerak.</p>
+    <p class="muted">Instagram Reels/post, YouTube/Shorts yoki to'g'ridan-to'g'ri MP4 video havolasini qo'ying. Har bir pardaning o'ziga ham alohida video qo'shishingiz mumkin («Pardalar → Tahrirlash»).</p>
     <div id="vList"></div>
   </section>
 
@@ -135,9 +145,25 @@ input[type=checkbox]{width:auto}
     <form class="form" id="iForm">
       <label>O'rnatish qadamlari — har qatorda bitta: <i>Sarlavha | matn</i><textarea rows="6" data-i="steps"></textarea></label>
       <label>O'lchash bo'yicha maslahatlar — har qatorda bitta: <i>Sarlavha | matn</i><textarea rows="7" data-i="measureTips"></textarea></label>
-      <label>Xizmat hududlari (joy nomlari) — har qatorda bitta<textarea rows="8" data-i="areas"></textarea></label>
+      <label>«Bizning Sex» ko'rsatkichlari — har qatorda bitta: <i>Qiymat | izoh</i><textarea rows="5" data-i="stats"></textarea></label>
+      <label>Xizmat hududlari (joy nomlari) — har qatorda bitta<textarea rows="7" data-i="areas"></textarea></label>
       <label>Hududlar ostidagi izoh<input data-i="areasNote"></label>
     </form>
+    <hr style="border:0;border-top:1px solid #eee7d8;margin:22px 0">
+    <h3 style="margin:0 0 10px;color:var(--green)">O'rnatish videolari</h3>
+    <form class="form" id="ivForm" style="margin-bottom:14px">
+      <div class="g2">
+        <label>Video havolasi (Instagram, YouTube yoki MP4)<input id="ivUrl" placeholder="https://www.instagram.com/reel/... yoki https://youtu.be/..." required></label>
+        <label>Sarlavha (ixtiyoriy)<input id="ivTitle" placeholder="Masalan: Plisse o'rnatish jarayoni"></label>
+      </div>
+      <div><button class="btn btn--green">+ O'rnatish videosi qo'shish</button> <span class="err" id="ivErr"></span></div>
+    </form>
+    <div id="ivList"></div>
+  </section>
+
+  <section class="box" data-p="txt" hidden>
+    <p class="muted" style="margin-top:0">Saytdagi barcha sarlavha, tugma va izoh matnlarini shu yerdan o'zgartirish mumkin.</p>
+    <form class="form" id="tForm"></form>
   </section>
 
   <section class="box" data-p="set" hidden>
@@ -153,9 +179,19 @@ input[type=checkbox]{width:auto}
       <label>Toifa<select name="cat" id="pCat"></select></label>
       <label>Narx, so'm / m²<input name="price" type="number" min="0" step="1000"></label>
     </div>
-    <label>Qisqa tavsif<textarea name="desc" rows="2"></textarea></label>
-    <div class="pv"><img id="pImg" alt="" hidden><div class="ph" id="pPh"></div>
-      <div class="form" style="gap:8px"><label>Rasm<input type="file" accept="image/*" id="pFile"></label><button type="button" class="btn btn--sm btn--red" id="pImgDel">Rasmni olib tashlash</button></div>
+    <label>Qisqa tavsif (kartada chiqadi)<textarea name="desc" rows="2"></textarea></label>
+    <label>Batafsil ma'lumot (bosilganda chiqadi, ixtiyoriy)<textarea name="details" rows="3" placeholder="Masalan: Mato turi, yorug'likdan himoya darajasi, parvarish..."></textarea></label>
+    <div class="form" style="gap:8px">
+      <label>Rasmlar (bir nechta tanlash mumkin — saytda chap/o'ngga suriladi)<input type="file" accept="image/*" id="pFile" multiple></label>
+      <div class="pimgs" id="pImgs"></div>
+    </div>
+    <div class="form" style="gap:8px">
+      <label>Mahsulot videolari (Instagram, YouTube yoki MP4 havola)</label>
+      <div style="display:flex;gap:8px">
+        <input id="pVidUrl" placeholder="https://www.instagram.com/reel/... yoki YouTube havola">
+        <button type="button" class="btn btn--green" id="pVidAdd" style="white-space:nowrap">+ Video</button>
+      </div>
+      <div class="pvids" id="pVids"></div>
     </div>
     <div class="g3">
       <label>Rang 1 (rasm bo'lmasa)<input type="color" name="c1"></label>
@@ -190,8 +226,9 @@ input[type=checkbox]{width:auto}
       <label>Rang 1<input type="color" name="c1"></label>
       <label>Rang 2<input type="color" name="c2"></label>
     </div>
-    <div class="pv"><img id="cImg" alt="" hidden><div class="ph" id="cPh"></div>
-      <div class="form" style="gap:8px"><label>Rasm<input type="file" accept="image/*" id="cFile"></label><button type="button" class="btn btn--sm btn--red" id="cImgDel">Rasmni olib tashlash</button></div>
+    <div class="form" style="gap:8px">
+      <label>Rasmlar (bir nechta tanlash mumkin — bosh sahifada chap/o'ngga suriladi)<input type="file" accept="image/*" id="cFile" multiple></label>
+      <div class="pimgs" id="cImgs"></div>
     </div>
     <label>Kalkulyator uchun eng arzon narx, so‘m / 1 m² (0 yoki bo‘sh bo‘lsa, kalkulyatorda chiqmaydi)<input type="number" name="price" min="0" step="1000"></label>
     <label class="chk"><input type="checkbox" name="featured"> Bosh sahifadagi “Eng xaridorgir toifalar”da ko'rsatish</label>
@@ -205,7 +242,7 @@ input[type=checkbox]{width:auto}
 (function(){
 "use strict";
 var DRAFT="fj_admin_draft", PREVIEW="fj_preview";
-var data=null, dir=null, dirty=false, editP=null, editC=null, pImg="", cImg="";
+var data=null, dir=null, dirty=false, editP=null, editC=null, pImgs=[], pVids=[], cImgs=[];
 
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -215,13 +252,36 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function slug(s){return String(s).toLowerCase().replace(/['`ʻʼ’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"rasm"}
 function toast(m,bad){var t=$("#toast");t.textContent=m;t.className="toast on"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(function(){t.className="toast"},3500)}
 function catOf(id){return data.categories.filter(function(c){return c.id===id})[0]||{}}
+function prodImgs(p){ return (p&&Array.isArray(p.imgs)&&p.imgs.length)?p.imgs.filter(Boolean):(p&&p.img?[p.img]:[]); }
 function igPermalink(url){
   var m=String(url||"").match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i);
   if(!m) return null; var k=m[1].toLowerCase()==="reels"?"reel":m[1].toLowerCase();
   return "https://www.instagram.com/"+k+"/"+m[2]+"/";
 }
+function ytId(url){
+  var m=String(url||"").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:null;
+}
+function videoParse(url){
+  var u=String(url||"").trim(); if(!u) return null;
+  var ig=igPermalink(u); if(ig) return {type:"ig",url:ig,embed:ig+"embed/"};
+  var yt=ytId(u); if(yt) return {type:"yt",url:u,embed:"https://www.youtube.com/embed/"+yt+"?rel=0"};
+  if(/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u) || /^https?:\/\//i.test(u) || /^videos\//i.test(u)) return {type:"file",url:u,embed:u};
+  return null;
+}
 function norm(d){
-  d=d||{}; d.settings=d.settings||{}; ["categories","products","videos","gallery","steps","measureTips","areas"].forEach(function(k){ d[k]=d[k]||[]; }); return d;
+  d=d||{}; d.settings=d.settings||{}; d.texts=d.texts||{};
+  if(d.settings.logoImg===undefined) d.settings.logoImg="images/logo.png";
+  if(!Array.isArray(d.stats)||!d.stats.length){
+    d.stats=[
+      {title:"1-2 kun",text:"tayyorlash muddati"},
+      {title:"5–30 min",text:"o'rnatish vaqti"},
+      {title:"Bepul",text:"o'lchov va maslahat"},
+      {title:"Kafolat",text:"har bir mahsulotga"}
+    ];
+  }
+  ["categories","products","videos","installVideos","gallery","steps","measureTips","stats","areas"].forEach(function(k){ d[k]=d[k]||[]; });
+  return d;
 }
 
 /* holat */
@@ -262,21 +322,39 @@ function renderProd(){
   var f=$("#fCat").value, q=$("#fQ").value.trim().toLowerCase();
   var list=data.products.filter(function(p){return (!f||p.cat===f)&&(!q||String(p.name).toLowerCase().indexOf(q)>=0)});
   $("#tProd").innerHTML=list.map(function(p){
-    var c=catOf(p.cat);
-    var th=p.img?'<img class="th" src="'+esc(imgSrc(p.img))+'" alt="">':'<span class="th" style="--c1:'+esc(p.c1||c.c1)+';--c2:'+esc(p.c2||c.c2)+'"></span>';
-    return '<tr class="'+(p.hidden?"off":"")+'"><td>'+th+'</td><td><b>'+esc(p.name)+'</b>'+(p.hidden?' <span class="muted">(yashirin)</span>':'')+'</td><td class="hide-sm">'+esc(c.name||"—")+'</td><td>'+(p.price?fmt(p.price):"—")+'</td>'+
+    var c=catOf(p.cat), imgs=prodImgs(p), vc=(p.videos||[]).length;
+    var th=imgs[0]?'<img class="th" src="'+esc(imgSrc(imgs[0]))+'" alt="">':'<span class="th" style="--c1:'+esc(p.c1||c.c1)+';--c2:'+esc(p.c2||c.c2)+'"></span>';
+    var badges=(imgs.length>1?'<span class="badge">'+imgs.length+' rasm</span>':"")+(vc?'<span class="badge">'+vc+' video</span>':"");
+    return '<tr class="'+(p.hidden?"off":"")+'"><td>'+th+'</td><td><b>'+esc(p.name)+'</b>'+badges+(p.hidden?' <span class="muted">(yashirin)</span>':'')+'</td><td class="hide-sm">'+esc(c.name||"—")+'</td><td>'+(p.price?fmt(p.price):"—")+'</td>'+
       '<td><div class="acts"><button class="btn btn--sm" data-pe="'+esc(p.id)+'">Tahrirlash</button><button class="btn btn--sm" data-ph="'+esc(p.id)+'">'+(p.hidden?"Ko'rsatish":"Yashirish")+'</button><button class="btn btn--sm btn--red" data-pd="'+esc(p.id)+'">O\'chirish</button></div></td></tr>';
   }).join("")||'<tr><td colspan="5" class="muted">Hali parda yo\'q. «+ Yangi parda qo\'shish» ni bosing.</td></tr>';
 }
 function showPv(img,el,ph){ el.hidden=!img; ph.hidden=!!img; if(img) el.src=imgSrc(img); }
+function renderImgGrid(el,arr,pfx){
+  el.innerHTML=arr.map(function(src,i){
+    return '<div class="pimg"><img src="'+esc(imgSrc(src))+'" alt="">'+
+      '<div class="acts"><span><button type="button" class="btn btn--sm" data-'+pfx+'l="'+i+'" '+(i?"":"disabled")+'>←</button> <button type="button" class="btn btn--sm" data-'+pfx+'r="'+i+'" '+(i<arr.length-1?"":"disabled")+'>→</button></span>'+
+      '<button type="button" class="btn btn--sm btn--red" data-'+pfx+'d="'+i+'">×</button></div></div>';
+  }).join("")||'<span class="muted" style="font-size:13px">Rasm qo\'shilmagan</span>';
+}
+function renderProdImgs(){ renderImgGrid($("#pImgs"),pImgs,"pi"); }
+function renderCatImgs(){ renderImgGrid($("#cImgs"),cImgs,"ci"); }
+function renderProdVids(){
+  $("#pVids").innerHTML=pVids.map(function(u,i){
+    var url=typeof u==="string"?u:(u&&u.url||"");
+    return '<div class="pvid"><span title="'+esc(url)+'">▶ '+esc(url)+'</span><button type="button" class="btn btn--sm btn--red" data-pvd="'+i+'">×</button></div>';
+  }).join("");
+}
 function openProd(id){
   if(!data.categories.length){ toast("Avval «Toifalar» bo'limida toifa qo'shing",true); return; }
   editP=id; var p=data.products.filter(function(x){return x.id===id})[0]||{};
   var f=$("#pForm"); fillCatSel($("#pCat"),p.cat||($("#fCat").value||data.categories[0].id));
   var c=catOf(f.cat.value);
-  f.name.value=p.name||""; f.price.value=p.price||""; f.desc.value=p.desc||"";
+  f.name.value=p.name||""; f.price.value=p.price||""; f.desc.value=p.desc||""; f.details.value=p.details||"";
   f.c1.value=p.c1||c.c1||"#b9a98c"; f.c2.value=p.c2||c.c2||"#efe8da"; f.hidden.checked=!!p.hidden;
-  pImg=p.img||""; showPv(pImg,$("#pImg"),$("#pPh")); $("#pFile").value="";
+  pImgs=prodImgs(p).slice(); pVids=(Array.isArray(p.videos)?p.videos:[]).slice();
+  $("#pFile").value=""; $("#pVidUrl").value="";
+  renderProdImgs(); renderProdVids();
   $("#dpT").textContent=id?"Pardani tahrirlash":"Yangi parda";
   $("#dProd").classList.add("open"); f.name.focus();
 }
@@ -285,52 +363,79 @@ $("#pForm").addEventListener("submit",function(e){
   var p=data.products.filter(function(x){return x.id===editP})[0];
   if(!p){ p={id:slug(f.name.value)+"-"+uid()}; data.products.unshift(p); }
   p.name=f.name.value.trim(); p.cat=f.cat.value; p.price=+f.price.value||0; p.desc=f.desc.value.trim();
-  p.c1=f.c1.value; p.c2=f.c2.value; p.img=pImg; p.hidden=f.hidden.checked;
+  if(f.details.value.trim()) p.details=f.details.value.trim(); else delete p.details;
+  p.c1=f.c1.value; p.c2=f.c2.value;
+  p.imgs=pImgs.slice(); p.img=pImgs[0]||"";
+  if(pVids.length) p.videos=pVids.slice(); else delete p.videos;
+  p.hidden=f.hidden.checked;
   $("#dProd").classList.remove("open"); touch(); renderAll(); toast("Parda saqlandi (oxirida «💾 Saqlash» ni bosing)");
 });
-$("#pFile").addEventListener("change",function(e){ var fl=e.target.files[0]; if(!fl) return; resize(fl).then(function(d){ pImg=d; showPv(pImg,$("#pImg"),$("#pPh")); }).catch(function(){toast("Rasmni o'qib bo'lmadi",true)}); });
-$("#pImgDel").addEventListener("click",function(){ pImg=""; showPv("",$("#pImg"),$("#pPh")); $("#pFile").value=""; });
+$("#pFile").addEventListener("change",async function(e){
+  var fs=Array.prototype.slice.call(e.target.files);
+  for(var i=0;i<fs.length;i++){ try{ pImgs.push(await resize(fs[i])); }catch(x){ toast("Rasmni o'qib bo'lmadi",true); } }
+  e.target.value=""; renderProdImgs();
+});
+$("#pVidAdd").addEventListener("click",function(){
+  var u=$("#pVidUrl").value.trim(), pv=videoParse(u);
+  if(!pv){ toast("To'g'ri Instagram, YouTube yoki video havolasini kiriting",true); return; }
+  if(pVids.indexOf(pv.url)<0) pVids.push(pv.url);
+  $("#pVidUrl").value=""; renderProdVids();
+});
 
 /* TOIFALAR */
 function renderCats(){
   $("#tCat").innerHTML=data.categories.map(function(c,i){
     var n=data.products.filter(function(p){return p.cat===c.id}).length;
-    var th=c.img?'<img class="th" src="'+esc(imgSrc(c.img))+'" alt="">':'<span class="th" style="--c1:'+esc(c.c1)+';--c2:'+esc(c.c2)+'"></span>';
-    return '<tr><td>'+th+'</td><td><b>'+esc(c.name)+'</b></td><td>'+n+'</td><td>'+(+c.price>0?fmt(c.price)+" so‘m":"—")+'</td><td><input type="checkbox" data-cf="'+esc(c.id)+'"'+(c.featured?" checked":"")+'></td>'+
+    var imgs=prodImgs(c);
+    var th=imgs[0]?'<img class="th" src="'+esc(imgSrc(imgs[0]))+'" alt="">':'<span class="th" style="--c1:'+esc(c.c1)+';--c2:'+esc(c.c2)+'"></span>';
+    var badge=imgs.length>1?' <span class="badge">'+imgs.length+' rasm</span>':"";
+    return '<tr><td>'+th+'</td><td><b>'+esc(c.name)+'</b>'+badge+'</td><td>'+n+'</td><td>'+(+c.price>0?fmt(c.price)+" so‘m":"—")+'</td><td><input type="checkbox" data-cf="'+esc(c.id)+'"'+(c.featured?" checked":"")+'></td>'+
       '<td><div class="acts"><button class="btn btn--sm" data-cu="'+i+'" '+(i?"":"disabled")+'>↑</button><button class="btn btn--sm" data-ce="'+esc(c.id)+'">Tahrirlash</button><button class="btn btn--sm btn--red" data-cd="'+esc(c.id)+'">O\'chirish</button></div></td></tr>';
   }).join("")||'<tr><td colspan="6" class="muted">Toifa yo\'q.</td></tr>';
 }
 function openCat(id){
   editC=id; var c=data.categories.filter(function(x){return x.id===id})[0]||{style:"drape",c1:"#1f4d3a",c2:"#c9a24a"};
   var f=$("#cForm"); f.name.value=c.name||""; f.style.value=c.style||"roll"; f.c1.value=c.c1||"#b9a98c"; f.c2.value=c.c2||"#efe8da"; f.featured.checked=!!c.featured; f.price.value=c.price||"";
-  cImg=c.img||""; showPv(cImg,$("#cImg"),$("#cPh")); $("#cFile").value="";
+  cImgs=prodImgs(c).slice(); $("#cFile").value=""; renderCatImgs();
   $("#dCat").classList.add("open"); f.name.focus();
 }
 $("#cForm").addEventListener("submit",function(e){
   e.preventDefault(); var f=e.target;
   var c=data.categories.filter(function(x){return x.id===editC})[0];
   if(!c){ var id=slug(f.name.value); if(data.categories.some(function(x){return x.id===id})) id+="-"+uid(); c={id:id}; data.categories.push(c); }
-  c.name=f.name.value.trim(); c.style=f.style.value; c.c1=f.c1.value; c.c2=f.c2.value; c.img=cImg; c.featured=f.featured.checked; c.price=+f.price.value||0;
+  c.name=f.name.value.trim(); c.style=f.style.value; c.c1=f.c1.value; c.c2=f.c2.value;
+  c.imgs=cImgs.slice(); c.img=cImgs[0]||"";
+  c.featured=f.featured.checked; c.price=+f.price.value||0;
   $("#dCat").classList.remove("open"); touch(); renderAll();
 });
-$("#cFile").addEventListener("change",function(e){ var fl=e.target.files[0]; if(!fl) return; resize(fl).then(function(d){ cImg=d; showPv(cImg,$("#cImg"),$("#cPh")); }); });
-$("#cImgDel").addEventListener("click",function(){ cImg=""; showPv("",$("#cImg"),$("#cPh")); $("#cFile").value=""; });
+$("#cFile").addEventListener("change",async function(e){
+  var fs=Array.prototype.slice.call(e.target.files);
+  for(var i=0;i<fs.length;i++){ try{ cImgs.push(await resize(fs[i])); }catch(x){ toast("Rasmni o'qib bo'lmadi",true); } }
+  e.target.value=""; renderCatImgs();
+});
 
-/* VIDEOLAR */
-function renderVids(){
-  $("#vList").innerHTML=data.videos.map(function(v,i){
-    var ok=igPermalink(v.url);
-    return '<div class="vid">'+(ok?'<div class="vpv"><iframe src="'+esc(ok)+'embed/" loading="lazy" scrolling="no" title="Video"></iframe></div>':'<span class="vid__i"></span>')+'<div class="vid__t"><b>'+esc(v.title||"Sarlavhasiz video")+'</b><br><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.url)+'</a>'+(ok?"":' <span class="err">havola noto\'g\'ri</span>')+'</div>'+
-      '<div class="acts"><button class="btn btn--sm" data-vu="'+i+'" '+(i?"":"disabled")+'>↑</button><button class="btn btn--sm" data-vt="'+i+'">Sarlavha</button><button class="btn btn--sm btn--red" data-vd="'+i+'">O\'chirish</button></div></div>';
+/* VIDEOLAR VA O'RNATISH VIDEOLARI */
+function renderVideoList(list,el,pfx){
+  el.innerHTML=list.map(function(v,i){
+    var pv=videoParse(v.url);
+    var prev=pv?(pv.type==="ig"?'<div class="vpv"><iframe src="'+esc(pv.embed)+'" loading="lazy" scrolling="no" title="Video"></iframe></div>':'<span class="vid__i"></span>'):'<span class="vid__i"></span>';
+    return '<div class="vid">'+prev+'<div class="vid__t"><b>'+esc(v.title||"Sarlavhasiz video")+'</b><br><a href="'+esc(v.url)+'" target="_blank" rel="noopener">'+esc(v.url)+'</a>'+(pv?"":' <span class="err">havola noto\'g\'ri</span>')+'</div>'+
+      '<div class="acts"><button class="btn btn--sm" data-'+pfx+'u="'+i+'" '+(i?"":"disabled")+'>↑</button><button class="btn btn--sm" data-'+pfx+'t="'+i+'">Sarlavha</button><button class="btn btn--sm btn--red" data-'+pfx+'d="'+i+'">O\'chirish</button></div></div>';
   }).join("")||'<p class="muted">Hali video qo\'shilmagan.</p>';
 }
-$("#vForm").addEventListener("submit",function(e){
-  e.preventDefault(); var u=$("#vUrl").value.trim(), link=igPermalink(u);
-  if(!link){ $("#vErr").textContent="Bu Instagram post yoki Reels havolasi emas"; return; }
-  if(data.videos.some(function(v){return igPermalink(v.url)===link})){ $("#vErr").textContent="Bu video allaqachon qo'shilgan"; return; }
-  $("#vErr").textContent=""; data.videos.unshift({id:uid(),url:link,title:$("#vTitle").value.trim()});
-  $("#vUrl").value=""; $("#vTitle").value=""; touch(); renderVids(); toast("Video qo'shildi");
-});
+function renderVids(){ renderVideoList(data.videos,$("#vList"),"v"); }
+function renderInstallVids(){ renderVideoList(data.installVideos,$("#ivList"),"iv"); }
+function bindVideoForm(formId,urlId,titleId,errId,arrKey,renderFn){
+  $(formId).addEventListener("submit",function(e){
+    e.preventDefault(); var u=$(urlId).value.trim(), pv=videoParse(u);
+    if(!pv){ $(errId).textContent="Bu Instagram, YouTube yoki video havolasi emas"; return; }
+    if(data[arrKey].some(function(v){var x=videoParse(v.url); return x&&x.url===pv.url;})){ $(errId).textContent="Bu video allaqachon qo'shilgan"; return; }
+    $(errId).textContent=""; data[arrKey].unshift({id:uid(),url:pv.url,title:$(titleId).value.trim()});
+    $(urlId).value=""; $(titleId).value=""; touch(); renderFn(); toast("Video qo'shildi");
+  });
+}
+bindVideoForm("#vForm","#vUrl","#vTitle","#vErr","videos",renderVids);
+bindVideoForm("#ivForm","#ivUrl","#ivTitle","#ivErr","installVideos",renderInstallVids);
 
 /* ISHLARIMIZ (galereya) */
 function renderGal(){
@@ -352,6 +457,7 @@ function fromPairs(t){ return t.split("\n").map(function(l){ l=l.trim(); if(!l) 
 function renderInfo(){
   $("[data-i=steps]").value=toLines(data.steps);
   $("[data-i=measureTips]").value=toLines(data.measureTips);
+  $("[data-i=stats]").value=toLines(data.stats);
   $("[data-i=areas]").value=toLines(data.areas);
   $("[data-i=areasNote]").value=data.settings.areasNote||"";
 }
@@ -363,8 +469,52 @@ $("#iForm").addEventListener("input",function(e){
   touch();
 });
 
-/* SOZLAMALAR */
+/* SAYT MATNLARI */
+var TEXT_FIELDS=[
+  ["navOrderBtn","Menyu / do'kon buyurtma tugmasi","Bepul o'lchovga buyurtma"],
+  ["heroBtnCatalog","Bosh sahifa: birinchi tugma","Ko'rish"],
+  ["heroBtnOrder","Bosh sahifa: ikkinchi tugma","Bepul o'lchov"],
+  ["featuredTitle","Eng xaridorgir toifalar sarlavhasi","Bizning eng xaridorgir toifalar"],
+  ["catalogTitle","Katalog bo'limi sarlavhasi","Toifalar (Katalog)"],
+  ["catalogEmpty","Bo'sh katalog xabari","Bu toifada hozircha mahsulot yo'q."],
+  ["calcKicker","Kalkulyator kichik sarlavha","Kalkulyator"],
+  ["calcTitle","Kalkulyator sarlavhasi","Narxni hisoblang"],
+  ["calcSub","Kalkulyator ostidagi matn","1. Turni va modelni tanlang · 2. Derazaning enini va bo'yini kiriting"],
+  ["galleryTitle","Ishlarimiz sarlavhasi","Bizning ishlar"],
+  ["gallerySub","Ishlarimiz ostidagi matn","Mijozlarimiz uylarida o'rnatilgan jalyuzi va pardalar"],
+  ["videosTitle","Videolar sarlavhasi","Videolar"],
+  ["videosSub","Videolar ostidagi matn","Instagram sahifamizdagi so'nggi ishlar va maslahatlar"],
+  ["installTitle","O'lchash va o'rnatish sarlavhasi","O'lchash va o'rnatish"],
+  ["installSub","O'lchash va o'rnatish ostidagi matn","Arizadan tayyor derazagacha — 4 qadam"],
+  ["installVideosTitle","O'rnatish videolari sarlavhasi","O'rnatish videolari"],
+  ["installVideosSub","O'rnatish videolari ostidagi matn","Jalyuzilarni o'lchash va o'rnatish jarayonidan videolar"],
+  ["measureKicker","O'lchash bloki kichik sarlavha","O'zingiz o'lchamoqchimisiz?"],
+  ["measureTitle","O'lchash bloki sarlavhasi","Derazani to'g'ri o'lchash"],
+  ["measureBtn","O'lchash bloki tugmasi","Ustani bepul chaqirish"],
+  ["measureCaption","O'lchash rasmi ostidagi izoh","Shisha qismi shtapikdan shtapikkacha o'lchanadi"],
+  ["sexKicker","Bizning Sex kichik sarlavha","Bizning Sex"],
+  ["sexTitle","Bizning Sex sarlavhasi","O'zimiz tikamiz, o'zimiz o'rnatamiz"],
+  ["storeKicker","Do'kon kichik sarlavha","Do'konimiz"],
+  ["storeTitle","Do'kon sarlavhasi","Do'konimizga keling yoki qo'ng'iroq qiling"],
+  ["areasTitle","Xizmat hududlari sarlavhasi","Xizmat hududlari"],
+  ["orderTitle","Buyurtma oynasi sarlavhasi","Bepul o'lchovga buyurtma"],
+  ["orderSub","Buyurtma oynasi ostidagi matn","Raqamingizni qoldiring, usta siz bilan bog'lanadi."]
+];
+function renderTexts(){
+  var t=data.texts||{};
+  $("#tForm").innerHTML='<div class="g2">'+TEXT_FIELDS.map(function(f){
+    var val=(t[f[0]]!=null&&t[f[0]]!=="")?t[f[0]]:f[2];
+    return '<label>'+esc(f[1])+'<input data-t="'+f[0]+'" value="'+esc(val)+'"></label>';
+  }).join("")+'</div>';
+}
+$("#tForm").addEventListener("input",function(e){
+  var k=e.target.dataset.t; if(!k) return;
+  data.texts[k]=e.target.value; touch();
+});
+
+/* SOZLAMALAR VA RASMLAR */
 var FIELDS=[
+  ["brand","Brend nomi (sayt sarlavhasi va logotip yonida)"],
   ["heroTitle","Bosh sahifa sarlavhasi"],["heroText","Sarlavha ostidagi matn","ta"],
   ["phone","Telefon"],["address","Manzil"],["workTime","Ish vaqti"],
   ["telegram","Telegram (username, masalan famous_jalyuzi)"],["instagram","Instagram (username yoki havola)"],
@@ -373,22 +523,37 @@ var FIELDS=[
   ["workshopText","«Bizning Sex» matni","ta"],
   ["leadEndpoint","Ariza yuboriladigan manzil (Formspree va h.k., ixtiyoriy). Bo'sh bo'lsa ariza Telegram orqali keladi"]
 ];
+var IMG_FIELDS=[
+  ["heroImg","Bosh sahifa rasmi (keng, gorizontal)","hero"],
+  ["storeImg","Do'kon rasmi","dokon"],
+  ["workshopImg","«Bizning Sex» rasmi (ixtiyoriy)","sex"],
+  ["measureImg","«Derazani to'g'ri o'lchash» rasmi (ixtiyoriy)","olchash"],
+  ["logoImg","Sayt logotipi (PNG/JPG)","logo"]
+];
 function renderSet(){
   var s=data.settings;
   $("#sForm").innerHTML=FIELDS.map(function(f){
     return '<label>'+esc(f[1])+(f[2]?'<textarea rows="3" data-s="'+f[0]+'">'+esc(s[f[0]]||"")+'</textarea>':'<input data-s="'+f[0]+'" value="'+esc(s[f[0]]||"")+'">')+'</label>';
   }).join("")+
-  '<div class="pv"><img id="hImg" alt="" hidden><div class="ph" id="hPh"></div><div class="form" style="gap:8px"><label>Bosh sahifa rasmi (keng, gorizontal)<input type="file" accept="image/*" id="hFile"></label><button type="button" class="btn btn--sm btn--red" id="hDel">Rasmni olib tashlash</button></div></div>';
-  showPv(s.heroImg,$("#hImg"),$("#hPh"));
+  '<hr style="border:0;border-top:1px solid #eee7d8;margin:10px 0"><h3 style="margin:0;color:var(--green)">Sayt rasmlari</h3>'+
+  IMG_FIELDS.map(function(im){
+    return '<div class="pv"><img id="im_'+im[0]+'" alt="" hidden><div class="ph" id="ph_'+im[0]+'"></div>'+
+      '<div class="form" style="gap:8px"><label>'+esc(im[1])+'<input type="file" accept="image/*" data-sim="'+im[0]+'"></label>'+
+      '<button type="button" class="btn btn--sm btn--red" data-sdel="'+im[0]+'">Rasmni olib tashlash</button></div></div>';
+  }).join("");
+  IMG_FIELDS.forEach(function(im){ showPv(s[im[0]],$("#im_"+im[0]),$("#ph_"+im[0])); });
 }
 $("#sForm").addEventListener("input",function(e){ var k=e.target.dataset.s; if(!k) return; data.settings[k]=e.target.value; touch(); });
 $("#sForm").addEventListener("change",function(e){
-  if(e.target.id!=="hFile") return; var fl=e.target.files[0]; if(!fl) return;
-  resize(fl).then(function(d){ data.settings.heroImg=d; showPv(d,$("#hImg"),$("#hPh")); touch(); });
+  var k=e.target.dataset.sim; if(!k) return; var fl=e.target.files[0]; if(!fl) return;
+  resize(fl).then(function(d){ data.settings[k]=d; showPv(d,$("#im_"+k),$("#ph_"+k)); touch(); }).catch(function(){ toast("Rasmni o'qib bo'lmadi",true); });
 });
-$("#sForm").addEventListener("click",function(e){ if(e.target.id==="hDel"){ data.settings.heroImg=""; showPv("",$("#hImg"),$("#hPh")); touch(); } });
+$("#sForm").addEventListener("click",function(e){
+  var k=e.target.dataset.sdel; if(!k) return;
+  data.settings[k]=""; showPv("",$("#im_"+k),$("#ph_"+k)); touch();
+});
 
-function renderAll(){ fillCatSel($("#fCat"),$("#fCat").value,true); renderProd(); renderCats(); renderGal(); renderInfo(); renderVids(); renderSet(); renderNote(); }
+function renderAll(){ fillCatSel($("#fCat"),$("#fCat").value,true); renderProd(); renderCats(); renderGal(); renderInfo(); renderVids(); renderInstallVids(); renderTexts(); renderSet(); renderNote(); }
 
 /* tugmalar */
 document.addEventListener("click",function(e){
@@ -396,6 +561,13 @@ document.addEventListener("click",function(e){
   if(d.tab){ $$(".tab").forEach(function(b){b.classList.toggle("on",b===t)}); $$("[data-p]").forEach(function(p){p.hidden=p.dataset.p!==d.tab}); return; }
   if(d.x!=null){ t.closest(".dlg").classList.remove("open"); return; }
   if(d.pe) return openProd(d.pe);
+  if(d.pil!=null){ var ii=+d.pil; pImgs.splice(ii-1,0,pImgs.splice(ii,1)[0]); renderProdImgs(); return; }
+  if(d.pir!=null){ var ir=+d.pir; pImgs.splice(ir+1,0,pImgs.splice(ir,1)[0]); renderProdImgs(); return; }
+  if(d.pid!=null){ pImgs.splice(+d.pid,1); renderProdImgs(); return; }
+  if(d.cil!=null){ var ci=+d.cil; cImgs.splice(ci-1,0,cImgs.splice(ci,1)[0]); renderCatImgs(); return; }
+  if(d.cir!=null){ var cr=+d.cir; cImgs.splice(cr+1,0,cImgs.splice(cr,1)[0]); renderCatImgs(); return; }
+  if(d.cid!=null){ cImgs.splice(+d.cid,1); renderCatImgs(); return; }
+  if(d.pvd!=null){ pVids.splice(+d.pvd,1); renderProdVids(); return; }
   if(d.ph){ var p=data.products.filter(function(x){return x.id===d.ph})[0]; p.hidden=!p.hidden; touch(); renderProd(); return; }
   if(d.pd){ var p2=data.products.filter(function(x){return x.id===d.pd})[0]; if(confirm("«"+p2.name+"» o'chirilsinmi?")){ data.products=data.products.filter(function(x){return x!==p2}); touch(); renderAll(); } return; }
   if(d.ce) return openCat(d.ce);
@@ -410,6 +582,9 @@ document.addEventListener("click",function(e){
   if(d.vu){ var j=+d.vu, v=data.videos; v.splice(j-1,0,v.splice(j,1)[0]); touch(); renderVids(); return; }
   if(d.vt){ var vv=data.videos[+d.vt]; var nt=prompt("Video sarlavhasi:",vv.title||""); if(nt!=null){ vv.title=nt.trim(); touch(); renderVids(); } return; }
   if(d.vd){ if(confirm("Video ro'yxatdan o'chirilsinmi?")){ data.videos.splice(+d.vd,1); touch(); renderVids(); } return; }
+  if(d.ivu){ var ij=+d.ivu, iv=data.installVideos; iv.splice(ij-1,0,iv.splice(ij,1)[0]); touch(); renderInstallVids(); return; }
+  if(d.ivt){ var ivv=data.installVideos[+d.ivt]; var int=prompt("Video sarlavhasi:",ivv.title||""); if(int!=null){ ivv.title=int.trim(); touch(); renderInstallVids(); } return; }
+  if(d.ivd){ if(confirm("O'rnatish videosi o'chirilsinmi?")){ data.installVideos.splice(+d.ivd,1); touch(); renderInstallVids(); } return; }
 });
 $("#addProd").addEventListener("click",function(){ openProd(null); });
 $("#addCat").addEventListener("click",function(){ openCat(null); });
@@ -473,12 +648,28 @@ async function ghImg(dataUrl,name){
   return "images/"+fn;
 }
 async function ghLoad(){ var f=await ghApi("data.json"); return f?JSON.parse(unb64utf8(f.content)):null; }
+async function persistImgsInList(arr,namePrefix,saver){
+  for(var i=0;i<arr.length;i++){
+    var item=arr[i];
+    var nm=typeof namePrefix==="function"?namePrefix(item):namePrefix;
+    if(Array.isArray(item.imgs)){
+      for(var m=0;m<item.imgs.length;m++){ if(item.imgs[m]&&item.imgs[m].indexOf("data:")===0) item.imgs[m]=await saver(item.imgs[m],nm); }
+      item.img=item.imgs[0]||"";
+    } else if(item.img&&item.img.indexOf("data:")===0){ item.img=await saver(item.img,nm); }
+  }
+}
+async function persistAllMedia(saver){
+  await persistImgsInList(data.products,function(p){return p.name},saver);
+  await persistImgsInList(data.categories,function(c){return "toifa-"+c.name},saver);
+  await persistImgsInList(data.gallery,function(g){return "ish-"+(g.title||"rasm")},saver);
+  for(var i=0;i<IMG_FIELDS.length;i++){
+    var k=IMG_FIELDS[i][0], nm=IMG_FIELDS[i][2];
+    if(data.settings[k]&&data.settings[k].indexOf("data:")===0) data.settings[k]=await saver(data.settings[k],nm);
+  }
+}
 async function saveGitHub(){
   setSt("GitHub'ga saqlanmoqda...");
-  for(var i=0;i<data.products.length;i++){ var p=data.products[i]; if(p.img&&p.img.indexOf("data:")===0) p.img=await ghImg(p.img,p.name); }
-  for(var j=0;j<data.categories.length;j++){ var c=data.categories[j]; if(c.img&&c.img.indexOf("data:")===0) c.img=await ghImg(c.img,"toifa-"+c.name); }
-  for(var k=0;k<data.gallery.length;k++){ var gg=data.gallery[k]; if(gg.img&&gg.img.indexOf("data:")===0) gg.img=await ghImg(gg.img,"ish-"+(gg.title||"rasm")); }
-  if(data.settings.heroImg&&data.settings.heroImg.indexOf("data:")===0) data.settings.heroImg=await ghImg(data.settings.heroImg,"hero");
+  await persistAllMedia(ghImg);
   await ghPut("data.json",b64utf8(json()),"Admin: ma'lumotlar yangilandi");
   dirty=false; localStorage.removeItem(DRAFT); setSt("Saqlandi ✓","ok"); renderAll();
   toast("Saqlandi! Sayt 1–2 daqiqada yangilanadi");
@@ -509,10 +700,7 @@ $("#bSave").addEventListener("click",async function(){
   try{
     if(!(await perm(dir,true))) return toast("Papkaga yozishga ruxsat berilmadi",true);
     setSt("Saqlanmoqda...");
-    for(var i=0;i<data.products.length;i++){ var p=data.products[i]; if(p.img&&p.img.indexOf("data:")===0) p.img=await writeImg(p.img,p.name); }
-    for(var j=0;j<data.categories.length;j++){ var c=data.categories[j]; if(c.img&&c.img.indexOf("data:")===0) c.img=await writeImg(c.img,"toifa-"+c.name); }
-    for(var g=0;g<data.gallery.length;g++){ var gg=data.gallery[g]; if(gg.img&&gg.img.indexOf("data:")===0) gg.img=await writeImg(gg.img,"ish-"+(gg.title||"rasm")); }
-    if(data.settings.heroImg&&data.settings.heroImg.indexOf("data:")===0) data.settings.heroImg=await writeImg(data.settings.heroImg,"hero");
+    await persistAllMedia(writeImg);
     var fh=await dir.getFileHandle("data.json",{create:true}); var w=await fh.createWritable(); await w.write(json()); await w.close();
     dirty=false; localStorage.removeItem(DRAFT); setSt("Saqlandi ✓","ok"); renderAll(); toast("Saqlandi: data.json va rasmlar papkaga yozildi");
   }catch(e){ console.error(e); setSt("Saqlanmadi","dirty"); toast("Saqlab bo'lmadi: "+(e.message||e.name),true); }

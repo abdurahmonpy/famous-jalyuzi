@@ -14,8 +14,59 @@
     "workshopText": "Barcha pardalar va jalyuzilar o'zimizning sexda, zamonaviy uskunalarda tayyorlanadi. Usta uyingizga kelib bepul o'lchab beradi, tayyor mahsulotni o'zi o'rnatadi.",
     "areasNote": "Usta quyidagi hududlarga bepul boradi. Ro'yxatda bo'lmasa ham qo'ng'iroq qiling, kelishamiz.",
     "storeImg": "images/dokon.jpg",
+    "logoImg": "images/logo.png",
+    "workshopImg": "",
+    "measureImg": "",
     "calcNote": "Narxlar eng arzon materialdan boshlab ko'rsatilgan. Aniq narxni usta bepul o'lchagandan keyin aytamiz."
   },
+  "texts": {
+    "navOrderBtn": "Bepul o'lchovga buyurtma",
+    "heroBtnCatalog": "Ko'rish",
+    "heroBtnOrder": "Bepul o'lchov",
+    "featuredTitle": "Bizning eng xaridorgir toifalar",
+    "catalogTitle": "Toifalar (Katalog)",
+    "catalogEmpty": "Bu toifada hozircha mahsulot yo'q.",
+    "calcKicker": "Kalkulyator",
+    "calcTitle": "Narxni hisoblang",
+    "calcSub": "1. Turni va modelni tanlang · 2. Derazaning enini va bo'yini kiriting",
+    "galleryTitle": "Bizning ishlar",
+    "gallerySub": "Mijozlarimiz uylarida o'rnatilgan jalyuzi va pardalar",
+    "videosTitle": "Videolar",
+    "videosSub": "Instagram sahifamizdagi so'nggi ishlar va maslahatlar",
+    "installTitle": "O'lchash va o'rnatish",
+    "installSub": "Arizadan tayyor derazagacha — 4 qadam",
+    "installVideosTitle": "O'rnatish videolari",
+    "installVideosSub": "Jalyuzilarni o'lchash va o'rnatish jarayonidan videolar",
+    "measureKicker": "O'zingiz o'lchamoqchimisiz?",
+    "measureTitle": "Derazani to'g'ri o'lchash",
+    "measureBtn": "Ustani bepul chaqirish",
+    "measureCaption": "Shisha qismi shtapikdan shtapikkacha o'lchanadi",
+    "sexKicker": "Bizning Sex",
+    "sexTitle": "O'zimiz tikamiz, o'zimiz o'rnatamiz",
+    "storeKicker": "Do'konimiz",
+    "storeTitle": "Do'konimizga keling yoki qo'ng'iroq qiling",
+    "areasTitle": "Xizmat hududlari",
+    "orderTitle": "Bepul o'lchovga buyurtma",
+    "orderSub": "Raqamingizni qoldiring, usta siz bilan bog'lanadi."
+  },
+  "stats": [
+    {
+      "title": "1-2 kun",
+      "text": "tayyorlash muddati"
+    },
+    {
+      "title": "5–30 min",
+      "text": "o'rnatish vaqti"
+    },
+    {
+      "title": "Bepul",
+      "text": "o'lchov va maslahat"
+    },
+    {
+      "title": "Kafolat",
+      "text": "har bir mahsulotga"
+    }
+  ],
   "areas": [
     "Yunusobod",
     "Mirzo Ulug'bek",
@@ -46,7 +97,7 @@
     },
     {
       "title": "O'rnatamiz",
-      "text": "Usta 30–60 daqiqada o'rnatadi. Plisse ramaga burg'ulamasdan o'rnatiladi. Ishdan keyin joy toza qoladi."
+      "text": "Usta 5–30 minutda o'rnatadi. Plisse ramaga burg'ulamasdan o'rnatiladi. Ishdan keyin joy toza qoladi."
     }
   ],
   "measureTips": [
@@ -410,5 +461,6 @@
       "url": "https://www.instagram.com/reel/DSpV-gniBjq/",
       "title": "Ohirgi video"
     }
-  ]
+  ],
+  "installVideos": []
 }

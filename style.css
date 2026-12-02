@@ -156,7 +156,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .r3{left:50%;height:70%;background:repeating-linear-gradient(90deg,#d9ccb4 0 8px,#c8b99d 8px 12px)}
 .r4{left:70%;height:46%;background:repeating-linear-gradient(90deg,#8a6b4f 0 8px,#765a41 8px 12px)}
 .tape{position:absolute;left:6%;right:6%;bottom:8%;height:14px;background:repeating-linear-gradient(90deg,#f2d36b 0 9px,#3a3a2a 9px 10px);border-radius:3px;transform:rotate(-2deg)}
-.stats{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stats{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stats li{background:var(--cream);border-radius:12px;padding:16px}
 .stats b{display:block;font-size:20px;color:var(--green)}
 .stats span{font-size:13px;color:var(--muted)}
@@ -222,7 +222,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
   .grid{gap:12px}
   .prod .acts{flex-direction:column}
   .videos{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
   .ftr__in{flex-direction:column}
 }
 
@@ -369,3 +369,99 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
   .cres b{font-size:24px}
   .cres .btn{width:100%}
 }
+
+/* mahsulot kartasida chap-o'ng rasm slayderi */
+.prod .card__img,[data-detail-open]{cursor:pointer}
+.pslide{position:relative;width:100%;height:100%;overflow:hidden}
+.pslide__track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.pslide__track::-webkit-scrollbar{display:none}
+.pslide__item{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.pslide__item img{width:100%;height:100%;object-fit:cover;user-select:none}
+.pslide__btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:rgba(12,42,31,.68);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;opacity:.88;transition:opacity .2s,background .2s}
+.pslide__btn:hover{opacity:1;background:var(--green)}
+.pslide__prev{left:8px}
+.pslide__next{right:8px}
+.pslide__dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;display:flex;gap:5px;padding:4px 7px;border-radius:999px;background:rgba(12,42,31,.55)}
+.pslide__dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:transform .2s,background .2s}
+.pslide__dots button.on{background:var(--gold);transform:scale(1.25)}
+.prod__vbadge{position:absolute;top:10px;right:10px;z-index:3;background:rgba(12,42,31,.86);color:var(--gold-soft);font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;pointer-events:none;letter-spacing:.03em}
+
+/* YouTube va MP4 video bo'limi */
+.vbox--std{aspect-ratio:16/9;background:#000}
+.vbox--std iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox--file{aspect-ratio:9/16;background:#000}
+.vbox--file video{width:100%;height:100%;object-fit:cover;display:block}
+.video .vbox--std ~ .video__t,.video .vbox--file ~ .video__t{display:block}
+
+/* kalkulyator qo'shimcha boshqaruvi */
+.cbox__top{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-bottom:14px}
+.cbox__prod select{font-size:15px;font-weight:600;padding:11px 12px}
+.cunit{display:grid;gap:6px}
+.cunit__lbl{font-size:14px;font-weight:600;color:var(--ink)}
+.cunit__btns{display:inline-flex;background:var(--cream);border:1.5px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.cunit__btns button{border:0;background:transparent;padding:7px 12px;border-radius:6px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.cunit__btns button.on{background:var(--green);color:#fff}
+.cunit__btns--sm button{padding:4px 10px;font-size:12px}
+.chint{margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff6df;border:1px solid #ead18d;color:#6c4e08;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chint__btn{border:0;background:var(--green);color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+
+/* mahsulot batafsil modali */
+.dmodal__box{width:min(920px,100%);max-height:92vh;overflow-y:auto;padding:24px}
+.dmodal__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.dmodal__media{display:grid;gap:10px}
+.dmodal__stage{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#111}
+.dmodal__stage.is-vid{aspect-ratio:9/15;max-height:460px;width:min(100%,320px);margin-inline:auto}
+.dmodal__stage.is-yt{aspect-ratio:16/9;width:100%;max-height:none}
+.dmodal__stage > img{width:100%;height:100%;object-fit:cover;display:block}
+.dmodal__stage .sw{position:absolute;inset:0}
+.dmodal__vbox{position:relative;width:100%;height:100%;aspect-ratio:auto!important;overflow:hidden!important}
+.dmodal__vbox iframe{position:absolute!important;inset:0!important;top:0!important;left:0!important;width:100%!important;height:100%!important;border:0}
+.dmodal__vbox.vbox--file video{width:100%;height:100%;object-fit:contain;background:#000}
+.dmodal__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(12,42,31,.72);color:#fff;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.dmodal__nav:hover{background:var(--green)}
+.dmodal__prev{left:10px}
+.dmodal__next{right:10px}
+.dmodal__thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.dmodal__th{flex:0 0 64px;height:52px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--cream);display:grid;place-items:center}
+.dmodal__th.on{border-color:var(--gold)}
+.dmodal__th img{width:100%;height:100%;object-fit:cover}
+.dmodal__th--vid{background:var(--green);color:var(--gold-soft);font-size:11px;font-weight:700;gap:1px;align-content:center}
+.dmodal__th--vid span{font-size:15px;line-height:1}
+.dmodal__info{display:grid;gap:10px}
+.dmodal__info h3{font-size:32px;line-height:1.1}
+.dmodal__price{font-size:24px;font-weight:800;color:var(--green)}
+.dmodal__price small{font-size:14px;font-weight:600;color:var(--muted)}
+.dmodal__desc,.dmodal__full{margin:0;color:var(--ink);font-size:15px;white-space:pre-line}
+.dmodal__full{color:var(--muted);font-size:14px}
+.dmodal__specs{list-style:none;padding:12px 14px;margin:4px 0;background:var(--cream);border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dmodal__specs li{display:grid;gap:2px}
+.dmodal__specs span{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.dmodal__specs b{font-size:13px;color:var(--green)}
+.dmodal__calc{background:var(--cream-2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+.dmodal__calc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--green)}
+.dmodal__calc-in{display:grid;grid-template-columns:1fr 1fr 78px;gap:8px}
+.dmodal__calc-in label{font-size:12px}
+.dmodal__calc-in input{padding:8px 10px;font-size:15px;font-weight:700}
+.dmodal__calc-res{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.dmodal__calc-res b{font-size:20px;color:var(--green)}
+.dmodal__calc-res small{font-size:12px;color:var(--muted)}
+.dmodal__acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+
+@media (max-width:780px){
+  .dmodal__box{padding:18px}
+  .dmodal__grid{grid-template-columns:1fr;gap:18px}
+  .dmodal__info h3{font-size:26px}
+  .dmodal__specs{grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}
+  .dmodal__acts{grid-template-columns:1fr}
+  .cbox__top{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .dmodal__specs{grid-template-columns:1fr}
+  .dmodal__calc-in{grid-template-columns:1fr 1fr}
+  .dmodal__calc-in label:last-child{grid-column:1/-1}
+}
+
+.ivids{margin-top:56px}
+.ivids .h3{text-align:center;margin-bottom:6px}
+.measure__img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:0 auto 10px}
+.sex__img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r);box-shadow:var(--sh)}

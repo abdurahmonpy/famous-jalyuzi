@@ -26,7 +26,7 @@
       <a href="#ishlar">Ishlarimiz</a>
       <a href="#videolar" hidden>Videolar</a>
       <a href="#dokon">Do'kon</a>
-      <button class="btn btn--gold nav__cta" data-order>Bepul o'lchovga buyurtma</button>
+      <button class="btn btn--gold nav__cta" data-order data-txt="navOrderBtn">Bepul o'lchovga buyurtma</button>
     </nav>
     <button class="burger" id="burger" aria-label="Menyu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -48,42 +48,55 @@
       <h1 id="heroTitle">Har bir derazada quvonch, har bir uyda farog'at</h1>
       <p id="heroText"></p>
       <div class="hero__btns">
-        <a class="btn btn--gold" href="#katalog">Ko'rish</a>
-        <button class="btn btn--ghost hide-sm" data-order>Bepul o'lchov</button>
+        <a class="btn btn--gold" href="#katalog" data-txt="heroBtnCatalog">Ko'rish</a>
+        <button class="btn btn--ghost hide-sm" data-order data-txt="heroBtnOrder">Bepul o'lchov</button>
       </div>
-      <button class="btn btn--gold btn--wide show-sm" data-order>Bepul o'lchov</button>
+      <button class="btn btn--gold btn--wide show-sm" data-order data-txt="heroBtnOrder">Bepul o'lchov</button>
     </div>
   </section>
 
   <section class="sec sec--cream" id="toifalar">
     <div class="wrap">
-      <h2 class="h2 center">Bizning eng xaridorgir toifalar</h2>
+      <h2 class="h2 center" data-txt="featuredTitle">Bizning eng xaridorgir toifalar</h2>
       <div class="cats" id="featured"></div>
     </div>
   </section>
 
   <section class="sec" id="katalog">
     <div class="wrap">
-      <h2 class="h2 center">Toifalar (Katalog)</h2>
+      <h2 class="h2 center" data-txt="catalogTitle">Toifalar (Katalog)</h2>
       <div class="chips" id="chips" role="tablist"></div>
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>Bu toifada hozircha mahsulot yo'q.</p>
+      <p class="empty" id="empty" hidden data-txt="catalogEmpty">Bu toifada hozircha mahsulot yo'q.</p>
     </div>
   </section>
 
   <section class="sec sec--green" id="kalkulyator">
     <div class="wrap">
-      <span class="kicker center-block">Kalkulyator</span>
-      <h2 class="h2 center">Narxni hisoblang</h2>
-      <p class="sub center calc-sub">1. Turni tanlang &nbsp;·&nbsp; 2. Derazaning enini va bo'yini metrda kiriting</p>
+      <span class="kicker center-block" data-txt="calcKicker">Kalkulyator</span>
+      <h2 class="h2 center" data-txt="calcTitle">Narxni hisoblang</h2>
+      <p class="sub center calc-sub" data-txt="calcSub">1. Turni va modelni tanlang · 2. Derazaning enini va bo'yini kiriting</p>
       <div class="ctypes" id="ctypes" role="radiogroup" aria-label="Jalyuzi turi"></div>
       <div class="cbox">
-        <div class="cbox__in">
-          <label>Eni (metr)<input id="cW" type="text" inputmode="decimal" autocomplete="off" value="1.5" placeholder="masalan 1.5"></label>
-          <span class="cx">×</span>
-          <label>Bo'yi (metr)<input id="cH" type="text" inputmode="decimal" autocomplete="off" value="2" placeholder="masalan 2.1"></label>
-          <label class="cq">Soni<input id="cQ" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
+        <div class="cbox__top">
+          <label class="cbox__prod">Jalyuzi modeli
+            <select id="cProd"></select>
+          </label>
+          <div class="cunit" role="group" aria-label="O'lchov birligi">
+            <span class="cunit__lbl">Birlik</span>
+            <div class="cunit__btns">
+              <button type="button" class="on" data-cunit="m">Metr (m)</button>
+              <button type="button" data-cunit="sm">Santimetr (sm)</button>
+            </div>
+          </div>
         </div>
+        <div class="cbox__in">
+          <label><span>Eni (<span data-u-lbl>metr</span>)</span><input id="cW" type="text" inputmode="decimal" autocomplete="off" value="1.5" placeholder="masalan 1.5"></label>
+          <span class="cx">×</span>
+          <label><span>Bo'yi (<span data-u-lbl>metr</span>)</span><input id="cH" type="text" inputmode="decimal" autocomplete="off" value="2" placeholder="masalan 2.1"></label>
+          <label class="cq"><span>Soni</span><input id="cQ" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
+        </div>
+        <div class="chint" id="cHint" hidden></div>
         <div class="cres">
           <div><span id="cType">—</span><b id="cRes">0 so'm</b><small id="cArea"></small></div>
           <button type="button" class="btn btn--gold" id="cOrder">Shu hisob bilan buyurtma</button>
@@ -95,34 +108,35 @@
 
   <section class="sec sec--cream" id="ishlar">
     <div class="wrap">
-      <h2 class="h2 center">Bizning ishlar</h2>
-      <p class="sub center">Mijozlarimiz uylarida o'rnatilgan jalyuzi va pardalar</p>
+      <h2 class="h2 center" data-txt="galleryTitle">Bizning ishlar</h2>
+      <p class="sub center" data-txt="gallerySub">Mijozlarimiz uylarida o'rnatilgan jalyuzi va pardalar</p>
       <div class="gal" id="gallery"></div>
     </div>
   </section>
 
   <section class="sec" id="videolar" hidden>
     <div class="wrap">
-      <h2 class="h2 center">Videolar</h2>
-      <p class="sub center">Instagram sahifamizdagi so'nggi ishlar va maslahatlar</p>
+      <h2 class="h2 center" data-txt="videosTitle">Videolar</h2>
+      <p class="sub center" data-txt="videosSub">Instagram sahifamizdagi so'nggi ishlar va maslahatlar</p>
       <div class="videos" id="videos"></div>
     </div>
   </section>
 
   <section class="sec" id="ornatish">
     <div class="wrap">
-      <h2 class="h2 center">O'lchash va o'rnatish</h2>
-      <p class="sub center">Arizadan tayyor derazagacha — 4 qadam</p>
+      <h2 class="h2 center" data-txt="installTitle">O'lchash va o'rnatish</h2>
+      <p class="sub center" data-txt="installSub">Arizadan tayyor derazagacha — 4 qadam</p>
       <ol class="steps" id="steps"></ol>
       <div class="measure">
         <div class="measure__l">
-          <span class="kicker">O'zingiz o'lchamoqchimisiz?</span>
-          <h3 class="h3">Derazani to'g'ri o'lchash</h3>
+          <span class="kicker" data-txt="measureKicker">O'zingiz o'lchamoqchimisiz?</span>
+          <h3 class="h3" data-txt="measureTitle">Derazani to'g'ri o'lchash</h3>
           <ul class="tips" id="tips"></ul>
-          <button class="btn btn--gold" data-order>Ustani bepul chaqirish</button>
+          <button class="btn btn--gold" data-order data-txt="measureBtn">Ustani bepul chaqirish</button>
         </div>
         <div class="measure__art" aria-hidden="true">
-          <svg viewBox="0 0 340 360" role="img">
+          <img class="measure__img" id="measureImg" alt="Derazani o'lchash" loading="lazy" hidden>
+          <svg id="measureSvg" viewBox="0 0 340 360" role="img">
             <rect x="40" y="30" width="240" height="300" rx="6" fill="#f3ece0" stroke="#123a2b" stroke-width="10"/>
             <rect x="62" y="52" width="196" height="256" fill="#fff" stroke="#c9b79c" stroke-width="3"/>
             <g stroke="#d9ccb4" stroke-width="2"><line x1="66" y1="60" x2="254" y2="60"/><line x1="66" y1="68" x2="254" y2="68"/><line x1="66" y1="76" x2="254" y2="76"/><line x1="66" y1="84" x2="254" y2="84"/><line x1="66" y1="92" x2="254" y2="92"/><line x1="66" y1="100" x2="254" y2="100"/><line x1="66" y1="108" x2="254" y2="108"/><line x1="66" y1="116" x2="254" y2="116"/><line x1="66" y1="124" x2="254" y2="124"/><line x1="66" y1="132" x2="254" y2="132"/><line x1="66" y1="140" x2="254" y2="140"/><line x1="66" y1="148" x2="254" y2="148"/><line x1="66" y1="156" x2="254" y2="156"/><line x1="66" y1="164" x2="254" y2="164"/><line x1="66" y1="172" x2="254" y2="172"/><line x1="66" y1="180" x2="254" y2="180"/><line x1="66" y1="188" x2="254" y2="188"/><line x1="66" y1="196" x2="254" y2="196"/><line x1="66" y1="204" x2="254" y2="204"/><line x1="66" y1="212" x2="254" y2="212"/><line x1="66" y1="220" x2="254" y2="220"/><line x1="66" y1="228" x2="254" y2="228"/></g>
@@ -134,8 +148,13 @@
             <text x="322" y="185" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="14" fill="#123a2b" transform="rotate(90 322 185)">BO'YI</text>
             <g fill="#123a2b" font-family="Manrope" font-size="11" font-weight="700"><text x="160" y="80" text-anchor="middle">1</text><text x="160" y="185" text-anchor="middle">2</text><text x="160" y="295" text-anchor="middle">3</text></g>
           </svg>
-          <small>Shisha qismi shtapikdan shtapikkacha o'lchanadi</small>
+          <small data-txt="measureCaption">Shisha qismi shtapikdan shtapikkacha o'lchanadi</small>
         </div>
+      </div>
+      <div class="ivids" id="installVideosWrap" hidden>
+        <h3 class="h3 center" data-txt="installVideosTitle">O'rnatish videolari</h3>
+        <p class="sub center" data-txt="installVideosSub">Jalyuzilarni o'lchash va o'rnatish jarayonidan videolar</p>
+        <div class="videos" id="installVideos"></div>
       </div>
     </div>
   </section>
@@ -144,16 +163,20 @@
 
   <section class="sec" id="sex">
     <div class="wrap sex">
-      <div class="sex__art" aria-hidden="true">
-        <div class="roll r1"></div><div class="roll r2"></div><div class="roll r3"></div><div class="roll r4"></div>
-        <div class="tape"></div>
+      <div class="sex__media">
+        <img class="sex__img" id="workshopImg" alt="Bizning sex" loading="lazy" hidden>
+        <div class="sex__art" id="workshopArt" aria-hidden="true">
+          <div class="roll r1"></div><div class="roll r2"></div><div class="roll r3"></div><div class="roll r4"></div>
+          <div class="tape"></div>
+        </div>
       </div>
       <div>
-        <span class="kicker">Bizning Sex</span>
-        <h2 class="h2">O'zimiz tikamiz, o'zimiz o'rnatamiz</h2>
+        <span class="kicker" data-txt="sexKicker">Bizning Sex</span>
+        <h2 class="h2" data-txt="sexTitle">O'zimiz tikamiz, o'zimiz o'rnatamiz</h2>
         <p id="sexText"></p>
-        <ul class="stats">
+        <ul class="stats" id="stats">
           <li><b>1-2 kun</b><span>tayyorlash muddati</span></li>
+          <li><b>5–30 min</b><span>o'rnatish vaqti</span></li>
           <li><b>Bepul</b><span>o'lchov va maslahat</span></li>
           <li><b>Kafolat</b><span>har bir mahsulotga</span></li>
         </ul>
@@ -164,16 +187,16 @@
   <section class="sec sec--green" id="dokon">
     <div class="wrap addr">
       <div>
-        <span class="kicker">Do'konimiz</span>
-        <h2 class="h2">Do'konimizga keling yoki qo'ng'iroq qiling</h2>
+        <span class="kicker" data-txt="storeKicker">Do'konimiz</span>
+        <h2 class="h2" data-txt="storeTitle">Do'konimizga keling yoki qo'ng'iroq qiling</h2>
         <ul class="addr__list">
           <li><span>Manzil</span><b id="sAddr"></b></li>
           <li><span>Telefon</span><a id="sPhone" href="#"></a></li>
           <li><span>Ish vaqti</span><b id="sTime"></b></li>
         </ul>
-        <button class="btn btn--gold" data-order>Bepul o'lchovga buyurtma</button>
+        <button class="btn btn--gold" data-order data-txt="navOrderBtn">Bepul o'lchovga buyurtma</button>
         <div class="areas">
-          <h3 class="h3">Xizmat hududlari</h3>
+          <h3 class="h3" data-txt="areasTitle">Xizmat hududlari</h3>
           <p id="areasNote"></p>
           <ul id="areas"></ul>
         </div>
@@ -187,7 +210,7 @@
 <footer class="ftr">
   <div class="wrap ftr__in">
     <span class="logo"><img class="logo__img" src="images/logo.png" alt="" width="40" height="46"><span class="logo__t">FAMOUS<br>JALYUZI</span></span>
-    <small>&copy; <span id="year"></span> Famous Jalyuzi</small>
+    <small>&copy; <span id="year"></span> <span id="fBrand">Famous Jalyuzi</span></small>
   </div>
 </footer>
 
@@ -200,12 +223,59 @@
   <button class="lb__n lb__nx" data-lbn="1" aria-label="Keyingi">&#8250;</button>
 </div>
 
+<div class="modal dmodal" id="detailModal" aria-hidden="true" role="dialog" aria-labelledby="dTitle">
+  <div class="modal__bg" data-dclose></div>
+  <div class="modal__box dmodal__box">
+    <button type="button" class="modal__x" data-dclose aria-label="Yopish">&times;</button>
+    <div class="dmodal__grid">
+      <div class="dmodal__media">
+        <div class="dmodal__stage" id="dStage"></div>
+        <div class="dmodal__thumbs" id="dThumbs"></div>
+      </div>
+      <div class="dmodal__info">
+        <span class="cat-l" id="dCat"></span>
+        <h3 id="dTitle"></h3>
+        <div class="dmodal__price" id="dPrice"></div>
+        <p class="dmodal__desc" id="dDesc"></p>
+        <p class="dmodal__full" id="dFull" hidden></p>
+        <ul class="dmodal__specs">
+          <li><span>O'rnatish vaqti</span><b>5–30 minut</b></li>
+          <li><span>Tayyorlash</span><b>1–2 kun</b></li>
+          <li><span>O'lchov va o'rnatish</span><b>Bepul</b></li>
+        </ul>
+        <div class="dmodal__calc" id="dCalcWrap" hidden>
+          <div class="dmodal__calc-h">
+            <b>Tezkor narx hisoblash</b>
+            <div class="cunit__btns cunit__btns--sm">
+              <button type="button" class="on" data-dunit="m">m</button>
+              <button type="button" data-dunit="sm">sm</button>
+            </div>
+          </div>
+          <div class="dmodal__calc-in">
+            <label><span>Eni (<span id="dUnitLbl1">m</span>)</span><input id="dW" type="text" inputmode="decimal" value="1.5"></label>
+            <label><span>Bo'yi (<span id="dUnitLbl2">m</span>)</span><input id="dH" type="text" inputmode="decimal" value="2"></label>
+            <label><span>Soni</span><input id="dQ" type="number" inputmode="numeric" min="1" max="50" value="1"></label>
+          </div>
+          <div class="dmodal__calc-res">
+            <b id="dCalcSum">0 so'm</b>
+            <small id="dCalcArea"></small>
+          </div>
+        </div>
+        <div class="dmodal__acts">
+          <button type="button" class="btn btn--gold" id="dOrder">Buyurtma berish</button>
+          <button type="button" class="btn btn--line" id="dToCalc">Kalkulyatorda ochish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-labelledby="mTitle">
   <div class="modal__bg" data-close></div>
   <form class="modal__box" id="orderForm">
     <button type="button" class="modal__x" data-close aria-label="Yopish">&times;</button>
-    <h3 id="mTitle">Bepul o'lchovga buyurtma</h3>
-    <p class="muted">Raqamingizni qoldiring, usta siz bilan bog'lanadi.</p>
+    <h3 id="mTitle" data-txt="orderTitle">Bepul o'lchovga buyurtma</h3>
+    <p class="muted" data-txt="orderSub">Raqamingizni qoldiring, usta siz bilan bog'lanadi.</p>
     <label>Ismingiz<input name="name" required autocomplete="name"></label>
     <label>Telefon<input name="phone" required type="tel" autocomplete="tel" placeholder="+998"></label>
     <label>Izoh<textarea name="note" rows="3" id="oNote"></textarea></label>
