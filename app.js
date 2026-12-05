@@ -192,20 +192,44 @@ function renderVideoEmbed(v,cls){
   return '<div class="vbox vbox--file '+(cls||"")+'"><video src="'+esc(v.embedUrl)+'" controls playsinline preload="metadata"></video></div>';
 }
 
+function bindVideoCarousel(track){
+  if(!track) return;
+  var wrap=track.closest(".vcarousel"); if(!wrap) return;
+  var prev=$(".vcarousel__prev",wrap), next=$(".vcarousel__next",wrap);
+  function sync(){
+    var max=Math.max(0,track.scrollWidth-track.clientWidth);
+    if(prev) prev.disabled=track.scrollLeft<=4;
+    if(next) next.disabled=max<=4 || track.scrollLeft>=max-4;
+  }
+  if(!track.dataset.vbound){
+    track.dataset.vbound="1";
+    var tm=null;
+    track.addEventListener("scroll",function(){ clearTimeout(tm); tm=setTimeout(sync,40); },{passive:true});
+    window.addEventListener("resize",sync);
+  }
+  setTimeout(sync,60);
+}
+
 function renderVideos(){
   var vids=(D.videos||[]).map(videoParse).filter(Boolean);
-  $("#videos").innerHTML=vids.map(function(v){
+  var vEl=$("#videos");
+  vEl.innerHTML=vids.map(function(v){
     return '<figure class="video">'+renderVideoEmbed(v,"")+(v.title?'<figcaption class="video__t">'+esc(v.title)+'</figcaption>':'')+'</figure>';
   }).join("");
+  vEl.classList.toggle("few",vids.length<=3);
   $("#videolar").hidden=!vids.length;
   var nl=$('.nav a[href="#videolar"]'); if(nl) nl.hidden=!vids.length;
+  bindVideoCarousel(vEl);
 
   var ivids=(D.installVideos||[]).map(videoParse).filter(Boolean);
-  if($("#installVideos")){
-    $("#installVideos").innerHTML=ivids.map(function(v){
+  var ivEl=$("#installVideos");
+  if(ivEl){
+    ivEl.innerHTML=ivids.map(function(v){
       return '<figure class="video">'+renderVideoEmbed(v,"")+(v.title?'<figcaption class="video__t">'+esc(v.title)+'</figcaption>':'')+'</figure>';
     }).join("");
+    ivEl.classList.toggle("few",ivids.length<=3);
     $("#installVideosWrap").hidden=!ivids.length;
+    bindVideoCarousel(ivEl);
   }
 }
 
@@ -503,6 +527,13 @@ if("IntersectionObserver" in window){
 }
 
 document.addEventListener("click",function(e){
+  var vbtn=e.target.closest("[data-vscroll]");
+  if(vbtn){
+    var vwrap=vbtn.closest(".vcarousel"), vtrack=$(".videos",vwrap), vcard=$(".video",vtrack);
+    var vstep=(vcard?vcard.offsetWidth+18:vtrack.clientWidth*0.6)*(+vbtn.dataset.vscroll);
+    vtrack.scrollBy({left:vstep,behavior:"smooth"});
+    return;
+  }
   var sbtn=e.target.closest("[data-slide]");
   if(sbtn){
     e.stopPropagation();

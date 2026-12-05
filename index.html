@@ -118,7 +118,11 @@
     <div class="wrap">
       <h2 class="h2 center" data-txt="videosTitle">Videolar</h2>
       <p class="sub center" data-txt="videosSub">Instagram sahifamizdagi so'nggi ishlar va maslahatlar</p>
-      <div class="videos" id="videos"></div>
+      <div class="vcarousel">
+        <button type="button" class="vcarousel__btn vcarousel__prev" data-vscroll="-1" aria-label="Oldingi videolar">&#8249;</button>
+        <div class="videos" id="videos"></div>
+        <button type="button" class="vcarousel__btn vcarousel__next" data-vscroll="1" aria-label="Keyingi videolar">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -154,7 +158,11 @@
       <div class="ivids" id="installVideosWrap" hidden>
         <h3 class="h3 center" data-txt="installVideosTitle">O'rnatish videolari</h3>
         <p class="sub center" data-txt="installVideosSub">Jalyuzilarni o'lchash va o'rnatish jarayonidan videolar</p>
-        <div class="videos" id="installVideos"></div>
+        <div class="vcarousel">
+          <button type="button" class="vcarousel__btn vcarousel__prev" data-vscroll="-1" aria-label="Oldingi videolar">&#8249;</button>
+          <div class="videos" id="installVideos"></div>
+          <button type="button" class="vcarousel__btn vcarousel__next" data-vscroll="1" aria-label="Keyingi videolar">&#8250;</button>
+        </div>
       </div>
     </div>
   </section>

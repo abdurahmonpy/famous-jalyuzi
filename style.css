@@ -310,25 +310,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .ftr .logo__img{height:40px}
 @media (max-width:640px){ .logo__img{height:40px} }
 
-/* Instagram video: faqat video qismi */
-.videos{grid-template-columns:repeat(auto-fit,minmax(250px,300px));justify-content:center;max-width:1100px;margin:0 auto}
-.video{margin:0;background:#000;border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
-.vbox{--ig-top:56px;--ig-bottom:240px;position:relative;aspect-ratio:9/16;overflow:hidden;background:#111}
-.vbox iframe{position:absolute;left:0;top:calc(var(--ig-top) * -1);width:100%;height:calc(100% + var(--ig-top) + var(--ig-bottom));border:0}
-.video .video__t{background:var(--paper);color:var(--ink);padding:10px 14px 12px}
-@media (max-width:640px){ .videos{grid-template-columns:1fr;max-width:340px} }
-
-/* Video: Instagram ramkasi kesiladi, faqat 9:16 video qoladi.
-   Instagram embed'da video 4:5 qora maydon ichida turadi: shuning uchun
-   iframe kengroq qilinib (142%), yon qora chiziqlar, tepadagi sarlavha
-   va pastdagi layk/izoh qismi ko'rinmaydigan qilinadi. */
-.video{background:#000;border-radius:18px}
+/* Instagram video: 3 ta + 4-chining yarmi ko'rinadigan gorizontal karusel */
+.vcarousel{position:relative;max-width:1140px;margin:0 auto}
+.videos{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 10px}
+.videos::-webkit-scrollbar{display:none}
+.videos.few{justify-content:center}
+.video{flex:0 0 calc((100% - 54px) / 3.45);scroll-snap-align:start;margin:0;background:#000;border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.vcarousel__btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(212,172,76,.55);background:rgba(18,58,43,.9);color:var(--gold-soft);font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:opacity .2s,transform .15s,background .2s}
+.vcarousel__btn:hover{background:var(--green);transform:translateY(-50%) scale(1.06)}
+.vcarousel__btn:disabled{opacity:0;pointer-events:none}
+.vcarousel__prev{left:-16px}.vcarousel__next{right:-16px}
 .vbox{--ig-top:54px;aspect-ratio:9/16;overflow:hidden;position:relative;background:#000}
 .vbox iframe{position:absolute;top:calc(var(--ig-top) * -1);left:-21.11%;width:142.22%;height:calc(100% + var(--ig-top) + 420px);border:0}
 .video .video__t{display:none}
 .vig{position:absolute;top:10px;left:10px;z-index:2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .2s}
 .vig:hover{transform:scale(1.08)}
 .vig svg{width:22px;height:22px;fill:#fff}
+@media (max-width:900px){
+  .video{flex:0 0 calc((100% - 36px) / 2.45)}
+  .vcarousel__prev{left:6px}.vcarousel__next{right:6px}
+}
+@media (max-width:640px){
+  .videos.few{justify-content:flex-start}
+  .video{flex:0 0 74%}
+  .vcarousel__btn{width:38px;height:38px;font-size:24px}
+}
 
 /* kalkulyator */
 #kalkulyator .h2{color:var(--gold-soft)}
