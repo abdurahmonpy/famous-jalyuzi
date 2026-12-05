@@ -130,6 +130,12 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-02.jpg",
+      "imgs": [
+        "images/dike-02.jpg",
+        "images/dike-01.jpg",
+        "images/dike-04.jpg",
+        "images/dike-08.jpg"
+      ],
       "featured": true,
       "price": 300000
     },
@@ -140,6 +146,12 @@
       "c1": "#8a8173",
       "c2": "#efe9df",
       "img": "images/kombo-01.jpg",
+      "imgs": [
+        "images/kombo-01.jpg",
+        "images/kombo-02.jpg",
+        "images/kombo-03.jpg",
+        "images/zebra-va-plisse.jpg"
+      ],
       "featured": true,
       "price": 120000
     },
@@ -150,6 +162,12 @@
       "c1": "#d9ccb4",
       "c2": "#f3ece0",
       "img": "images/krem-plisse.jpg",
+      "imgs": [
+        "images/krem-plisse.jpg",
+        "images/bej-plisse-tashqi.jpg",
+        "images/kulrang-plisse.jpg",
+        "images/jigarrang-plisse.jpg"
+      ],
       "featured": true,
       "price": 140000
     },
@@ -276,6 +294,21 @@
       "hidden": false
     },
     {
+      "id": "zebra-oq",
+      "cat": "zebra",
+      "name": "Kombo 01",
+      "price": 120000,
+      "c1": "#9a9a9a",
+      "c2": "#f2f2f2",
+      "img": "images/kombo-01.jpg",
+      "imgs": [
+        "images/kombo-01.jpg",
+        "images/zebra-va-plisse.jpg"
+      ],
+      "desc": "Klassik va naqshli kombo (kun-tun) turlari",
+      "hidden": false
+    },
+    {
       "id": "kombo-02",
       "cat": "zebra",
       "name": "Kombo 02",
@@ -283,7 +316,10 @@
       "c1": "#8a8a8a",
       "c2": "#f0f0f0",
       "img": "images/kombo-02.jpg",
-      "desc": "Kulrang kombo, deraza",
+      "imgs": [
+        "images/kombo-02.jpg"
+      ],
+      "desc": "Marmar naqshli kulrang kombo, deraza",
       "hidden": false
     },
     {
@@ -294,7 +330,11 @@
       "c1": "#8a8a8a",
       "c2": "#f0f0f0",
       "img": "images/kombo-03.jpg",
-      "desc": "Kulrang kombo, xona",
+      "imgs": [
+        "images/kombo-03.jpg",
+        "images/zebra-va-plisse.jpg"
+      ],
+      "desc": "Kulrang kombo, xona va keng derazalar uchun",
       "hidden": false
     },
     {
@@ -305,6 +345,10 @@
       "c1": "#d9ccb4",
       "c2": "#f3ece0",
       "img": "images/krem-plisse.jpg",
+      "imgs": [
+        "images/krem-plisse.jpg",
+        "images/yogoch-rom-plisse.jpg"
+      ],
       "desc": "Yumshoq yorug'lik, har qanday interyerga mos.",
       "hidden": false
     },
@@ -316,6 +360,10 @@
       "c1": "#cdb99a",
       "c2": "#efe4d2",
       "img": "images/bej-plisse-tashqi.jpg",
+      "imgs": [
+        "images/bej-plisse-tashqi.jpg",
+        "images/eshik-plisse.jpg"
+      ],
       "desc": "Kechqurun ham ichkari ko'rinmaydi.",
       "hidden": false
     },
@@ -327,6 +375,10 @@
       "c1": "#9a9690",
       "c2": "#dcd9d3",
       "img": "images/kulrang-plisse.jpg",
+      "imgs": [
+        "images/kulrang-plisse.jpg",
+        "images/zal-kulrang-plisse.jpg"
+      ],
       "desc": "Antratsit romlar bilan chiroyli uyg'unlashadi.",
       "hidden": false
     },
@@ -338,6 +390,9 @@
       "c1": "#e3e6ea",
       "c2": "#f6f7f9",
       "img": "images/oq-plisse.jpg",
+      "imgs": [
+        "images/oq-plisse.jpg"
+      ],
       "desc": "Xonani yorug' va keng ko'rsatadi.",
       "hidden": false
     },
@@ -349,6 +404,9 @@
       "c1": "#4a4f57",
       "c2": "#9aa0a8",
       "img": "images/oshxona-grafit-plisse.jpg",
+      "imgs": [
+        "images/oshxona-grafit-plisse.jpg"
+      ],
       "desc": "To'q rang, oshxona va kabinet uchun.",
       "hidden": false
     },
@@ -360,6 +418,10 @@
       "c1": "#6b5444",
       "c2": "#b49a85",
       "img": "images/jigarrang-plisse.jpg",
+      "imgs": [
+        "images/jigarrang-plisse.jpg",
+        "images/yogoch-rom-plisse.jpg"
+      ],
       "desc": "Yog'och rangli romlar uchun.",
       "hidden": false
     },
@@ -371,18 +433,12 @@
       "c1": "#bdb4a3",
       "c2": "#e8e3d8",
       "img": "images/eshik-plisse.jpg",
+      "imgs": [
+        "images/eshik-plisse.jpg",
+        "images/jigarrang-eshik-plisse.jpg",
+        "images/zal-kulrang-plisse.jpg"
+      ],
       "desc": "Balkon va kirish eshiklari uchun, eshik ochilganda ham qimirlamaydi.",
-      "hidden": false
-    },
-    {
-      "id": "zebra-oq",
-      "cat": "zebra",
-      "name": "Kombo 01",
-      "price": 120000,
-      "c1": "#9a9a9a",
-      "c2": "#f2f2f2",
-      "img": "images/zebra-va-plisse.jpg",
-      "desc": "Kombo va plisse birga",
       "hidden": false
     },
     {
@@ -401,6 +457,10 @@
     {
       "img": "images/dike-04.jpg",
       "title": "Dike jalyuzi, firuza"
+    },
+    {
+      "img": "images/kombo-02.jpg",
+      "title": "Kombo, kulrang marmar naqsh"
     },
     {
       "img": "images/kombo-03.jpg",
@@ -456,6 +516,26 @@
     }
   ],
   "videos": [
+    {
+      "id": "dmdw",
+      "url": "https://www.instagram.com/reel/DMDWsY4o2PR/",
+      "title": "Jalyuzi va pardalar"
+    },
+    {
+      "id": "dlky",
+      "url": "https://www.instagram.com/reel/DLkY9jGMoP1/",
+      "title": "Plisse jalyuzi o'rnatish"
+    },
+    {
+      "id": "djhn",
+      "url": "https://www.instagram.com/reel/DJhNGYSsiAw/",
+      "title": "Zamonaviy jalyuzilar"
+    },
+    {
+      "id": "djrd",
+      "url": "https://www.instagram.com/reel/DJRd8dxsK13/",
+      "title": "Tayyor buyurtma"
+    },
     {
       "id": "dspv",
       "url": "https://www.instagram.com/reel/DSpV-gniBjq/",
