@@ -204,12 +204,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 @media (max-width:640px){
   .hdr__in{height:64px}
   .nav{top:64px}
-  .hero{min-height:auto;flex-direction:column;align-items:stretch}
+  .hero{min-height:auto;flex-direction:column;align-items:stretch;background:var(--green)}
   .hero__art{position:relative;inset:auto;height:280px;order:2}
   .hero__shade{display:none}
-  .hero__in{order:1;padding:28px 0 20px;background:var(--green)}
+  .hero__in{order:1;padding:22px 0 24px;background:transparent}
   .hero h1{font-size:32px}
-  .hero p{font-size:15px;margin-bottom:0}
+  .hero p{font-size:15px;margin-bottom:18px}
   .hero__btns{display:none}
   .show-sm{display:flex;order:3;margin-top:0}
   .hero > .show-sm{width:min(100% - 40px,1180px);margin:16px auto 22px}
