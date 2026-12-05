@@ -132,9 +132,10 @@
       "img": "images/dike-02.jpg",
       "imgs": [
         "images/dike-02.jpg",
-        "images/dike-01.jpg",
+        "images/dike-11.jpg",
         "images/dike-04.jpg",
-        "images/dike-08.jpg"
+        "images/dike-14.jpg",
+        "images/dike-18.jpg"
       ],
       "featured": true,
       "price": 300000
@@ -148,9 +149,9 @@
       "img": "images/kombo-01.jpg",
       "imgs": [
         "images/kombo-01.jpg",
-        "images/kombo-02.jpg",
-        "images/kombo-03.jpg",
-        "images/zebra-va-plisse.jpg"
+        "images/kombo-05.jpg",
+        "images/kombo-12.jpg",
+        "images/kombo-02.jpg"
       ],
       "featured": true,
       "price": 120000
@@ -165,21 +166,26 @@
       "imgs": [
         "images/krem-plisse.jpg",
         "images/bej-plisse-tashqi.jpg",
-        "images/kulrang-plisse.jpg",
-        "images/jigarrang-plisse.jpg"
+        "images/plisse-kok-arka.jpg",
+        "images/kulrang-plisse.jpg"
       ],
       "featured": true,
       "price": 140000
     },
     {
       "id": "setka",
-      "name": "Ruchnoy Setkalar",
+      "name": "Setkalar",
       "style": "mesh",
       "c1": "#5b5f63",
       "c2": "#dfe3e6",
-      "img": "",
-      "featured": false,
-      "price": 0
+      "img": "images/setka-oq-3.jpg",
+      "imgs": [
+        "images/setka-oq-3.jpg",
+        "images/setka-eshik-2.jpg",
+        "images/setka-plisse-1.jpg"
+      ],
+      "featured": true,
+      "price": 95000
     }
   ],
   "products": [
@@ -191,6 +197,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-01.jpg",
+      "imgs": [
+        "images/dike-01.jpg"
+      ],
       "desc": "To'q ko'k + tyul, naqshli",
       "hidden": false
     },
@@ -202,6 +211,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-02.jpg",
+      "imgs": [
+        "images/dike-02.jpg"
+      ],
       "desc": "Grafit + tyul, kumush naqsh",
       "hidden": false
     },
@@ -213,6 +225,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-03.jpg",
+      "imgs": [
+        "images/dike-03.jpg"
+      ],
       "desc": "Qora-pushti + tyul",
       "hidden": false
     },
@@ -224,6 +239,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-04.jpg",
+      "imgs": [
+        "images/dike-04.jpg"
+      ],
       "desc": "Firuza + tyul",
       "hidden": false
     },
@@ -235,6 +253,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-05.jpg",
+      "imgs": [
+        "images/dike-05.jpg"
+      ],
       "desc": "Kulrang, yotoqxona",
       "hidden": false
     },
@@ -246,6 +267,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-06.jpg",
+      "imgs": [
+        "images/dike-06.jpg"
+      ],
       "desc": "Jigarrang + tyul, zinapoya",
       "hidden": false
     },
@@ -257,6 +281,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-07.jpg",
+      "imgs": [
+        "images/dike-07.jpg"
+      ],
       "desc": "Tilla + naqshli tyul",
       "hidden": false
     },
@@ -268,6 +295,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-08.jpg",
+      "imgs": [
+        "images/dike-08.jpg"
+      ],
       "desc": "Kulrang + tyul, mehmonxona",
       "hidden": false
     },
@@ -279,6 +309,9 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-09.jpg",
+      "imgs": [
+        "images/dike-09.jpg"
+      ],
       "desc": "Bej + tyul, oshxona",
       "hidden": false
     },
@@ -290,7 +323,136 @@
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
       "img": "images/dike-10.jpg",
+      "imgs": [
+        "images/dike-10.jpg"
+      ],
       "desc": "Qora-oq + naqshli tyul",
+      "hidden": false
+    },
+    {
+      "id": "dike-11",
+      "cat": "dk",
+      "name": "Dike 11",
+      "price": 300000,
+      "c1": "#1c1f24",
+      "c2": "#f1efe9",
+      "img": "images/dike-11.jpg",
+      "imgs": [
+        "images/dike-11.jpg"
+      ],
+      "desc": "Qora + naqshli oq tyul, mehmonxona",
+      "hidden": false
+    },
+    {
+      "id": "dike-12",
+      "cat": "dk",
+      "name": "Dike 12",
+      "price": 300000,
+      "c1": "#a99272",
+      "c2": "#f3eee6",
+      "img": "images/dike-12.jpg",
+      "imgs": [
+        "images/dike-12.jpg"
+      ],
+      "desc": "Bej + naqshli tyul, oshxona",
+      "hidden": false
+    },
+    {
+      "id": "dike-13",
+      "cat": "dk",
+      "name": "Dike 13",
+      "price": 300000,
+      "c1": "#7f724d",
+      "c2": "#f5f2eb",
+      "img": "images/dike-13.jpg",
+      "imgs": [
+        "images/dike-13.jpg"
+      ],
+      "desc": "Zaytun-tilla naqshli + oq tyul",
+      "hidden": false
+    },
+    {
+      "id": "dike-14",
+      "cat": "dk",
+      "name": "Dike 14",
+      "price": 300000,
+      "c1": "#8c9096",
+      "c2": "#f0f2f5",
+      "img": "images/dike-14.jpg",
+      "imgs": [
+        "images/dike-14.jpg"
+      ],
+      "desc": "Kumush-kulrang naqshli + tyul, katta zal",
+      "hidden": false
+    },
+    {
+      "id": "dike-15",
+      "cat": "dk",
+      "name": "Dike 15",
+      "price": 300000,
+      "c1": "#9fa4ab",
+      "c2": "#f4f4f2",
+      "img": "images/dike-15.jpg",
+      "imgs": [
+        "images/dike-15.jpg"
+      ],
+      "desc": "Silliq kulrang + oq tyul, zamonaviy uslub",
+      "hidden": false
+    },
+    {
+      "id": "dike-16",
+      "cat": "dk",
+      "name": "Dike 16",
+      "price": 300000,
+      "c1": "#c7b89c",
+      "c2": "#f7f3ea",
+      "img": "images/dike-16.jpg",
+      "imgs": [
+        "images/dike-16.jpg"
+      ],
+      "desc": "Krem + tillarang barg naqshli",
+      "hidden": false
+    },
+    {
+      "id": "dike-17",
+      "cat": "dk",
+      "name": "Dike 17",
+      "price": 300000,
+      "c1": "#183d5d",
+      "c2": "#f3f5f7",
+      "img": "images/dike-17.jpg",
+      "imgs": [
+        "images/dike-17.jpg"
+      ],
+      "desc": "To'q ko'k + naqshli oq tyul",
+      "hidden": false
+    },
+    {
+      "id": "dike-18",
+      "cat": "dk",
+      "name": "Dike 18",
+      "price": 300000,
+      "c1": "#1c4166",
+      "c2": "#b89f78",
+      "img": "images/dike-18.jpg",
+      "imgs": [
+        "images/dike-18.jpg"
+      ],
+      "desc": "Ko'k va tilla-bej ikki rangli uyg'unlik",
+      "hidden": false
+    },
+    {
+      "id": "dike-19",
+      "cat": "dk",
+      "name": "Dike 19",
+      "price": 300000,
+      "c1": "#175a69",
+      "c2": "#eee8da",
+      "img": "images/dike-19.jpg",
+      "imgs": [
+        "images/dike-19.jpg"
+      ],
+      "desc": "Firuza va krem, yotoqxona",
       "hidden": false
     },
     {
@@ -317,9 +479,10 @@
       "c2": "#f0f0f0",
       "img": "images/kombo-02.jpg",
       "imgs": [
-        "images/kombo-02.jpg"
+        "images/kombo-02.jpg",
+        "images/kombo-02-b.jpg"
       ],
-      "desc": "Marmar naqshli kulrang kombo, deraza",
+      "desc": "Marmar naqshli kulrang kombo",
       "hidden": false
     },
     {
@@ -334,7 +497,124 @@
         "images/kombo-03.jpg",
         "images/zebra-va-plisse.jpg"
       ],
-      "desc": "Kulrang kombo, xona va keng derazalar uchun",
+      "desc": "Silliq kulrang kombo, xona va keng derazalar uchun",
+      "hidden": false
+    },
+    {
+      "id": "kombo-04",
+      "cat": "zebra",
+      "name": "Kombo 04",
+      "price": 125000,
+      "c1": "#7f8387",
+      "c2": "#e8eaec",
+      "img": "images/kombo-04.jpg",
+      "imgs": [
+        "images/kombo-04.jpg",
+        "images/kombo-11.jpg"
+      ],
+      "desc": "Kulrang naqshli kombo, yotoqxona va oshxona",
+      "hidden": false
+    },
+    {
+      "id": "kombo-05",
+      "cat": "zebra",
+      "name": "Kombo 05",
+      "price": 125000,
+      "c1": "#2d3136",
+      "c2": "#c4c7cb",
+      "img": "images/kombo-05.jpg",
+      "imgs": [
+        "images/kombo-05.jpg",
+        "images/kombo-10.jpg"
+      ],
+      "desc": "To'q kulrang / qora kombo, ofis va zal uchun",
+      "hidden": false
+    },
+    {
+      "id": "kombo-06",
+      "cat": "zebra",
+      "name": "Kombo 06",
+      "price": 120000,
+      "c1": "#8e8476",
+      "c2": "#ece6dc",
+      "img": "images/kombo-06.jpg",
+      "imgs": [
+        "images/kombo-06.jpg",
+        "images/kombo-07.jpg"
+      ],
+      "desc": "Erker va yarim aylana derazalar uchun kombo",
+      "hidden": false
+    },
+    {
+      "id": "kombo-07",
+      "cat": "zebra",
+      "name": "Kombo 07",
+      "price": 120000,
+      "c1": "#a0a3a8",
+      "c2": "#f0f2f4",
+      "img": "images/kombo-08.jpg",
+      "imgs": [
+        "images/kombo-08.jpg"
+      ],
+      "desc": "Och kulrang kombo, burchak deraza",
+      "hidden": false
+    },
+    {
+      "id": "kombo-08",
+      "cat": "zebra",
+      "name": "Kombo 08",
+      "price": 125000,
+      "c1": "#979187",
+      "c2": "#eae6de",
+      "img": "images/kombo-09.jpg",
+      "imgs": [
+        "images/kombo-09.jpg",
+        "images/kombo-14.jpg"
+      ],
+      "desc": "Kulrang-bej naqshli kombo",
+      "hidden": false
+    },
+    {
+      "id": "kombo-09",
+      "cat": "zebra",
+      "name": "Kombo 09",
+      "price": 125000,
+      "c1": "#76614d",
+      "c2": "#e7dfd4",
+      "img": "images/kombo-12.jpg",
+      "imgs": [
+        "images/kombo-12.jpg",
+        "images/kombo-13.jpg"
+      ],
+      "desc": "Bej va jigarrang kombo, klassik interyer",
+      "hidden": false
+    },
+    {
+      "id": "kombo-10",
+      "cat": "zebra",
+      "name": "Kombo 10",
+      "price": 130000,
+      "c1": "#bda783",
+      "c2": "#f5efe4",
+      "img": "images/kombo-15.jpg",
+      "imgs": [
+        "images/kombo-15.jpg"
+      ],
+      "desc": "Tilla-krem naqshli kombo",
+      "hidden": false
+    },
+    {
+      "id": "rulon-gerb",
+      "cat": "zebra",
+      "name": "Logotipli Foto-rulon",
+      "price": 180000,
+      "c1": "#cfd6de",
+      "c2": "#f4f6f8",
+      "img": "images/rulon-gerb.jpg",
+      "imgs": [
+        "images/rulon-gerb.jpg"
+      ],
+      "desc": "Ofis va tashkilotlar uchun maxsus logotipli rulon parda",
       "hidden": false
     },
     {
@@ -347,7 +627,8 @@
       "img": "images/krem-plisse.jpg",
       "imgs": [
         "images/krem-plisse.jpg",
-        "images/yogoch-rom-plisse.jpg"
+        "images/yogoch-rom-plisse.jpg",
+        "images/plisse-krem-2.jpg"
       ],
       "desc": "Yumshoq yorug'lik, har qanday interyerga mos.",
       "hidden": false
@@ -405,7 +686,8 @@
       "c2": "#9aa0a8",
       "img": "images/oshxona-grafit-plisse.jpg",
       "imgs": [
-        "images/oshxona-grafit-plisse.jpg"
+        "images/oshxona-grafit-plisse.jpg",
+        "images/plisse-qora-eshik.jpg"
       ],
       "desc": "To'q rang, oshxona va kabinet uchun.",
       "hidden": false
@@ -420,7 +702,8 @@
       "img": "images/jigarrang-plisse.jpg",
       "imgs": [
         "images/jigarrang-plisse.jpg",
-        "images/yogoch-rom-plisse.jpg"
+        "images/plisse-yogoch-2.jpg",
+        "images/plisse-zal-jigarrang.jpg"
       ],
       "desc": "Yog'och rangli romlar uchun.",
       "hidden": false
@@ -436,9 +719,39 @@
       "imgs": [
         "images/eshik-plisse.jpg",
         "images/jigarrang-eshik-plisse.jpg",
-        "images/zal-kulrang-plisse.jpg"
+        "images/plisse-qora-eshik.jpg",
+        "images/plisse-zal-jigarrang.jpg"
       ],
       "desc": "Balkon va kirish eshiklari uchun, eshik ochilganda ham qimirlamaydi.",
+      "hidden": false
+    },
+    {
+      "id": "plisse-kok",
+      "cat": "plisse",
+      "name": "Plisse To'q ko'k",
+      "price": 150000,
+      "c1": "#1c2841",
+      "c2": "#7d8ba8",
+      "img": "images/plisse-kok-arka.jpg",
+      "imgs": [
+        "images/plisse-kok-arka.jpg",
+        "images/plisse-kok-2.jpg"
+      ],
+      "desc": "Arka va baland derazalar uchun to'q ko'k plisse",
+      "hidden": false
+    },
+    {
+      "id": "plisse-naqshli",
+      "cat": "plisse",
+      "name": "Plisse Naqshli",
+      "price": 160000,
+      "c1": "#9e4b52",
+      "c2": "#f5eceb",
+      "img": "images/plisse-naqshli.jpg",
+      "imgs": [
+        "images/plisse-naqshli.jpg"
+      ],
+      "desc": "Gulli naqshli bezakli plisse jalyuzi",
       "hidden": false
     },
     {
@@ -448,8 +761,47 @@
       "price": 95000,
       "c1": "#5b5f63",
       "c2": "#dfe3e6",
-      "img": "",
-      "desc": "Alyuminiy rama, chivindan himoya.",
+      "img": "images/setka-oq-3.jpg",
+      "imgs": [
+        "images/setka-oq-3.jpg",
+        "images/setka-oq-1.jpg",
+        "images/setka-oq-2.jpg",
+        "images/setka-jigarrang-1.jpg",
+        "images/setka-jigarrang-2.jpg"
+      ],
+      "desc": "Oq va jigarrang alyuminiy romli chivindan himoya.",
+      "hidden": false
+    },
+    {
+      "id": "setka-eshik",
+      "cat": "setka",
+      "name": "Eshik uchun Setka",
+      "price": 120000,
+      "c1": "#49423d",
+      "c2": "#d8dce0",
+      "img": "images/setka-eshik-2.jpg",
+      "imgs": [
+        "images/setka-eshik-2.jpg",
+        "images/setka-eshik-jigarrang.jpg",
+        "images/setka-eshik-qora.jpg",
+        "images/setka-eshik-oq.jpg"
+      ],
+      "desc": "Balkon va kirish eshiklari uchun mustahkam setka.",
+      "hidden": false
+    },
+    {
+      "id": "setka-plisse",
+      "cat": "setka",
+      "name": "Plisse (Garmoshka) Setka",
+      "price": 180000,
+      "c1": "#3d3a38",
+      "c2": "#d0d4d8",
+      "img": "images/setka-plisse-1.jpg",
+      "imgs": [
+        "images/setka-plisse-1.jpg",
+        "images/setka-plisse-2.jpg"
+      ],
+      "desc": "Yon tomonga yig'iladigan zamonaviy plisse setka.",
       "hidden": false
     }
   ],
@@ -459,12 +811,36 @@
       "title": "Dike jalyuzi, firuza"
     },
     {
+      "img": "images/dike-11.jpg",
+      "title": "Dike qora + naqshli tyul"
+    },
+    {
+      "img": "images/dike-14.jpg",
+      "title": "Dike kumush-kulrang, zal"
+    },
+    {
+      "img": "images/dike-18.jpg",
+      "title": "Dike ko'k va tilla-bej"
+    },
+    {
       "img": "images/kombo-02.jpg",
       "title": "Kombo, kulrang marmar naqsh"
     },
     {
       "img": "images/kombo-03.jpg",
       "title": "Kombo, kulrang"
+    },
+    {
+      "img": "images/kombo-05.jpg",
+      "title": "To'q kulrang kombo, ofis"
+    },
+    {
+      "img": "images/kombo-07.jpg",
+      "title": "Erker derazada kombo"
+    },
+    {
+      "img": "images/kombo-12.jpg",
+      "title": "Bej kombo, klassik xona"
     },
     {
       "img": "images/dike-06.jpg",
@@ -477,6 +853,14 @@
     {
       "img": "images/zal-kulrang-plisse.jpg",
       "title": "Zal: 4 ta eshik-deraza, plisse"
+    },
+    {
+      "img": "images/plisse-kok-arka.jpg",
+      "title": "Arka derazalar, to'q ko'k plisse"
+    },
+    {
+      "img": "images/plisse-zal-jigarrang.jpg",
+      "title": "Katta zalda jigarrang plisse"
     },
     {
       "img": "images/kulrang-plisse.jpg",
@@ -513,6 +897,18 @@
     {
       "img": "images/yogoch-rom-plisse.jpg",
       "title": "Ochiladigan tavaqada plisse"
+    },
+    {
+      "img": "images/setka-eshik-2.jpg",
+      "title": "Balkon eshigiga setka"
+    },
+    {
+      "img": "images/setka-plisse-1.jpg",
+      "title": "Garmoshka (plisse) setka"
+    },
+    {
+      "img": "images/rulon-gerb.jpg",
+      "title": "Logotipli maxsus rulon parda"
     }
   ],
   "videos": [
