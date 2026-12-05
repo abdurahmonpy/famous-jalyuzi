@@ -204,16 +204,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 @media (max-width:640px){
   .hdr__in{height:64px}
   .nav{top:64px}
-  .hero{min-height:auto;flex-direction:column;align-items:stretch;background:var(--green)}
-  .hero__art{position:relative;inset:auto;height:280px;order:2}
-  .hero__shade{display:none}
-  .hero__in{order:1;padding:22px 0 24px;background:transparent}
-  .hero h1{font-size:32px}
-  .hero p{font-size:15px;margin-bottom:18px}
-  .hero__btns{display:none}
-  .show-sm{display:flex;order:3;margin-top:0}
-  .hero > .show-sm{width:min(100% - 40px,1180px);margin:16px auto 22px}
-  .hide-sm{display:none}
+  .hero{min-height:clamp(380px,56vh,460px);align-items:flex-end;background:var(--green-3)}
+  .hero__art{position:absolute;inset:0;height:auto;background-position:center 45%}
+  .hero__shade{display:block;background:linear-gradient(180deg,rgba(12,42,31,.45) 0%,rgba(12,42,31,.72) 45%,rgba(12,42,31,.92) 100%)}
+  .hero__in{padding:48px 0 26px;background:transparent}
+  .hero h1{font-size:31px;margin-bottom:10px}
+  .hero p{font-size:15px;margin-bottom:18px;color:#e7efe8}
+  .hero__btns{display:flex;gap:10px}
+  .hero__btns .btn{padding:11px 18px;font-size:14px}
+  .show-sm{display:none}
   .social{left:12px;bottom:12px;gap:8px}
   .social a{width:46px;height:46px}
   .sec{padding:56px 0}
