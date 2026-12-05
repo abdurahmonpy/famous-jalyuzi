@@ -164,9 +164,12 @@ function bindCardSliders(){
   });
 }
 
+var showAllGrid=false, showAllGal=false, PAGE_LIMIT=8;
+
 function renderGrid(){
   var list=visible().filter(function(p){return curCat==="all"||p.cat===curCat});
-  $("#grid").innerHTML=list.map(function(p){
+  var shown=showAllGrid?list:list.slice(0,PAGE_LIMIT);
+  $("#grid").innerHTML=shown.map(function(p){
     var c=catOf(p.cat);
     return '<article class="card prod" data-prod-id="'+esc(p.id)+'">'+
       '<div class="card__img" data-detail-open="'+esc(p.id)+'">'+cardMediaHtml(p,c)+'</div>'+
@@ -177,6 +180,11 @@ function renderGrid(){
       '<div class="acts"><button type="button" class="btn btn--line" data-detail="'+esc(p.id)+'">Batafsil</button><button type="button" class="btn btn--gold" data-buy="'+esc(p.id)+'">Buyurtma</button></div></div></article>';
   }).join("");
   $("#empty").hidden=list.length>0;
+  var mw=$("#gridMoreWrap"), mb=$("#gridMore");
+  if(mw && mb){
+    mw.hidden=list.length<=PAGE_LIMIT;
+    if(!mw.hidden) mb.textContent=showAllGrid?"Kamroq ko'rsatish":("Qolganini ko'rish ("+(list.length-PAGE_LIMIT)+" ta)");
+  }
   bindCardSliders();
 }
 
@@ -267,10 +275,16 @@ function renderContacts(){
 var galIdx=0;
 function gal(){ return (D.gallery||[]).filter(function(g){return g.img}); }
 function renderGallery(){
-  $("#gallery").innerHTML=gal().map(function(g,i){
-    return '<figure data-gi="'+i+'"><img src="'+esc(g.img)+'" alt="'+esc(g.title||"Bizning ish")+'" loading="lazy">'+(g.title?'<figcaption>'+esc(g.title)+'</figcaption>':'')+'</figure>';
+  var g=gal(), shown=showAllGal?g:g.slice(0,PAGE_LIMIT);
+  $("#gallery").innerHTML=shown.map(function(item,i){
+    return '<figure data-gi="'+i+'"><img src="'+esc(item.img)+'" alt="'+esc(item.title||"Bizning ish")+'" loading="lazy">'+(item.title?'<figcaption>'+esc(item.title)+'</figcaption>':'')+'</figure>';
   }).join("");
-  $("#ishlar").hidden=!gal().length;
+  $("#ishlar").hidden=!g.length;
+  var gw=$("#galMoreWrap"), gb=$("#galMore");
+  if(gw && gb){
+    gw.hidden=g.length<=PAGE_LIMIT;
+    if(!gw.hidden) gb.textContent=showAllGal?"Kamroq ko'rsatish":("Qolganini ko'rish ("+(g.length-PAGE_LIMIT)+" ta)");
+  }
 }
 function lbShow(i){ var g=gal(); if(!g.length) return; galIdx=(i+g.length)%g.length; $("#lbImg").src=g[galIdx].img; $("#lbImg").alt=g[galIdx].title||""; $("#lbCap").textContent=g[galIdx].title||""; $("#lb").classList.add("open"); }
 function lbClose(){ $("#lb").classList.remove("open"); }
@@ -595,8 +609,8 @@ document.addEventListener("click",function(e){
   if(!t) return;
   if(t.hasAttribute("data-order")) return openOrder("");
   if(t.hasAttribute("data-close")) return closeOrder();
-  if(t.dataset.cat){ curCat=t.dataset.cat; renderChips(); renderGrid(); $("#katalog").scrollIntoView({behavior:"smooth"}); return; }
-  if(t.dataset.chip){ curCat=t.dataset.chip; renderChips(); renderGrid(); return; }
+  if(t.dataset.cat){ curCat=t.dataset.cat; showAllGrid=false; renderChips(); renderGrid(); $("#katalog").scrollIntoView({behavior:"smooth"}); return; }
+  if(t.dataset.chip){ curCat=t.dataset.chip; showAllGrid=false; renderChips(); renderGrid(); return; }
   if(t.dataset.ctype){ calcCat=t.dataset.ctype; calcProdId=""; renderCalc(); return; }
   if(t.id==="cOrder"){
     var r=calc();
@@ -608,6 +622,8 @@ document.addEventListener("click",function(e){
 });
 
 $("#cProd").addEventListener("change",function(e){ calcProdId=e.target.value; calc(); });
+if($("#gridMore")) $("#gridMore").addEventListener("click",function(){ showAllGrid=!showAllGrid; renderGrid(); });
+if($("#galMore")) $("#galMore").addEventListener("click",function(){ showAllGal=!showAllGal; renderGallery(); });
 ["#cW","#cH","#cQ"].forEach(function(s){ $(s).addEventListener("input",calc); });
 ["#dW","#dH","#dQ"].forEach(function(s){ $(s).addEventListener("input",calcDetail); });
 

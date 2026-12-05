@@ -106,6 +106,8 @@ button,input,select,textarea{font:inherit}
 .btn--line{background:transparent;border:1.5px solid var(--green);color:var(--green)}
 .btn--line:hover{background:var(--green);color:#fff}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
+.more-wrap{text-align:center;margin-top:26px}
+.more-wrap .btn{min-width:230px}
 
 /* drawn swatches (when no photo) */
 .sw{position:absolute;inset:0;background:linear-gradient(180deg,#f5f1e8,#e9e2d4)}
