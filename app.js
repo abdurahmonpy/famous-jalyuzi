@@ -654,8 +654,13 @@ document.addEventListener("keydown",function(e){
 function start(d){ D=d||{settings:{},categories:[],products:[],videos:[],gallery:[],steps:[],measureTips:[],areas:[]}; renderAll(); }
 var preview=/[?&]preview=1/.test(location.search);
 if(preview){ try{ var pd=JSON.parse(localStorage.getItem(PREVIEW_KEY)); if(pd){ start(pd); return; } }catch(e){} }
-fetch("data.json?v="+Date.now(),{cache:"no-store"})
+/* Ma'lumot Supabase bazasida (admin paneldan saqlanadi). Baza ishlamasa — zaxira data.json */
+var SB_URL="https://ailtafcqxbmbygucwtqk.supabase.co", SB_KEY="sb_publishable_Ef9h4s-nKzY5Wgi9-fj78Q_qjDbjxII";
+function loadJsonFile(){ return fetch("data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+fetch(SB_URL+"/rest/v1/fj_site?id=eq.1&select=data",{headers:{apikey:SB_KEY},cache:"no-store"})
   .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(rows){ var d=rows&&rows[0]&&rows[0].data; if(!d||!d.settings) throw new Error("bo'sh"); return d; })
+  .catch(loadJsonFile)
   .then(start)
   .catch(function(){
     start(null);

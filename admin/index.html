@@ -104,7 +104,6 @@ body.locked{overflow:hidden}
   <span class="st" id="st">Yuklanmoqda...</span>
   <button class="btn btn--ghost" id="bPreview">👁 Saytni ko'rish</button>
   <button class="btn btn--gold" id="bSave">💾 Saqlash</button>
-  <button class="btn btn--ghost btn--sm" id="bLogout" title="Shu qurilmadan chiqish">Chiqish</button>
 </div></div>
 
 <div class="note" id="note" hidden></div>
@@ -215,37 +214,6 @@ body.locked{overflow:hidden}
     <div class="acts"><button type="button" class="btn" data-x>Bekor</button><button class="btn btn--gold">Tayyor</button></div>
   </form>
 </div></div>
-
-<div class="login" id="login" hidden>
-  <div class="login__b">
-    <img src="../images/logo.png" alt="" class="login__logo">
-    <h2>Admin panel</h2>
-    <form id="lgPassForm" class="form" hidden>
-      <div id="lgPass" class="form">
-        <label>Parol<input id="lgPw" type="password" autocomplete="current-password" required></label>
-        <button class="btn btn--gold btn--big" type="submit">Kirish</button>
-        <button type="button" class="linkbtn" id="lgReset">Parolni unutdim / qaytadan sozlash</button>
-      </div>
-    </form>
-    <form id="lgSetupForm" class="form" hidden>
-      <div id="lgSetup" class="form">
-        <p class="muted" style="margin:0">Bir martalik sozlash (1 daqiqa). Keyin istalgan qurilmada faqat parol bilan kirasiz.</p>
-        <ol class="steps-mini">
-          <li><a href="https://github.com/settings/personal-access-tokens/new?name=Famous+Jalyuzi+admin&amp;description=Sayt+admin+paneli+uchun&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener" class="btn btn--green btn--sm">GitHub'da kalit yaratish ↗</a></li>
-          <li>Ochilgan sahifada <b>Repository access → Only select repositories → famous-jalyuzi</b> ni tanlang va pastda <b>Generate token</b> ni bosing.</li>
-          <li>Chiqqan kalitni nusxalab, shu yerga qo'ying:</li>
-        </ol>
-        <label>Kalit (token)<input id="lgToken" autocomplete="off" placeholder="github_pat_..." required></label>
-        <div class="g2">
-          <label>Yangi parol<input id="lgNewPw" type="password" autocomplete="new-password" required></label>
-          <label>Parolni takrorlang<input id="lgNewPw2" type="password" autocomplete="new-password" required></label>
-        </div>
-        <button class="btn btn--gold btn--big" type="submit">Saqlash va kirish</button>
-      </div>
-    </form>
-    <p class="err" id="lgErr"></p>
-  </div>
-</div>
 
 <div class="savebar ok" id="saveBar"><span id="saveTxt">Hammasi saytda ✓</span><button class="btn btn--gold" id="bSave2" disabled>✓ Saqlandi</button></div>
 
@@ -621,121 +589,34 @@ $("#fQ").addEventListener("input",renderProd);
 $$(".dlg").forEach(function(dl){ dl.addEventListener("click",function(e){ if(e.target===dl) dl.classList.remove("open"); }); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") $$(".dlg").forEach(function(dl){dl.classList.remove("open")}); });
 
-/* ================= SAQLASH: GitHub orqali, foydalanuvchi uchun faqat parol =================
-   Bir marta: GitHub kalitini (token) qo'yasiz va parol tanlaysiz. Kalit parol bilan shifrlanib
-   admin/kalit.json fayliga yoziladi. Keyin istalgan qurilmada faqat parol bilan kirasiz.
-   «Saqlash» hamma o'zgarishni (rasmlar + data.json) BITTA commit qilib yuboradi, Vercel saytni
-   o'zi yangilaydi. */
-var REPO_DEFAULT="abdurahmonpy/famous-jalyuzi", BRANCH_DEFAULT="main";
-var SESSION_KEY="fj_admin_session";
+/* ================= SAQLASH: Supabase bazasi (kalit ham, parol ham kerak emas) =================
+   Sayt ma'lumoti fj_site jadvalida bitta JSON bo'lib turadi, rasmlar fj-images papkasiga yuklanadi.
+   «Saytga chiqarish» bosilganda o'zgarish saytda DARHOL ko'rinadi. */
+var SB_URL="https://ailtafcqxbmbygucwtqk.supabase.co", SB_KEY="sb_publishable_Ef9h4s-nKzY5Wgi9-fj78Q_qjDbjxII";
+var SB_HDR={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
 function json(){ return JSON.stringify(data,null,2)+"\n"; }
-function sess(){ try{ var s=JSON.parse(localStorage.getItem(SESSION_KEY)); return s&&s.token?s:null; }catch(e){ return null; } }
-function b64u8(u8){ var s=""; for(var i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s); }
-function u8b64(b){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
-function b64utf8(s){ return b64u8(new TextEncoder().encode(s)); }
-function unb64utf8(s){ return new TextDecoder().decode(u8b64(s.replace(/\s/g,""))); }
 
-/* parol bilan shifrlash (PBKDF2 + AES-GCM) */
-async function pwKey(pw,salt){
-  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+async function sbLoad(){
+  var r=await fetch(SB_URL+"/rest/v1/fj_site?id=eq.1&select=data",{headers:SB_HDR,cache:"no-store"});
+  if(!r.ok) throw new Error("Baza javob bermadi ("+r.status+")");
+  var rows=await r.json(); return rows&&rows[0]&&rows[0].data;
 }
-async function encryptToken(token,pw){
-  var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
-  var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},await pwKey(pw,salt),new TextEncoder().encode(token));
-  return {v:1,repo:REPO_DEFAULT,branch:BRANCH_DEFAULT,salt:b64u8(salt),iv:b64u8(iv),ct:b64u8(new Uint8Array(ct))};
+async function sbSave(d){
+  var r=await fetch(SB_URL+"/rest/v1/fj_site?id=eq.1",{method:"PATCH",
+    headers:Object.assign({"Content-Type":"application/json",Prefer:"return=minimal"},SB_HDR),
+    body:JSON.stringify({data:d,updated_at:new Date().toISOString()})});
+  if(!r.ok) throw new Error("Saqlanmadi ("+r.status+")");
 }
-async function decryptToken(k,pw){
-  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8b64(k.iv)},await pwKey(pw,u8b64(k.salt)),u8b64(k.ct));
-  return new TextDecoder().decode(pt);
-}
-
-/* GitHub API */
-async function gh(method,path,body,s){
-  s=s||sess();
-  var r=await fetch("https://api.github.com/repos/"+s.repo+"/"+path,{method:method,
-    headers:{"Authorization":"Bearer "+s.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
-    body:body?JSON.stringify(body):undefined});
-  if(r.status===404&&method==="GET") return null;
-  var j=await r.json().catch(function(){return {}});
-  if(!r.ok){ var e=new Error(r.status===401?"Kalit (token) eskirgan yoki noto'g'ri":(j&&j.message)||("GitHub xatosi "+r.status)); e.status=r.status; throw e; }
-  return j;
-}
-async function ghLoad(){
-  var s=sess(), f=await gh("GET","contents/data.json?ref="+encodeURIComponent(s.branch));
-  return f?JSON.parse(unb64utf8(f.content)):null;
-}
-async function ghCommit(files,message){
-  /* files: [{path, b64}] yoki [{path, text}] — hammasi bitta commit */
-  var s=sess(), br=encodeURIComponent(s.branch);
-  for(var attempt=0;attempt<2;attempt++){
-    var ref=await gh("GET","git/ref/heads/"+br);
-    var head=await gh("GET","git/commits/"+ref.object.sha);
-    var tree=[];
-    for(var i=0;i<files.length;i++){
-      var f=files[i];
-      var blob=await gh("POST","git/blobs",f.b64!=null?{content:f.b64,encoding:"base64"}:{content:f.text,encoding:"utf-8"});
-      tree.push({path:f.path,mode:"100644",type:"blob",sha:blob.sha});
-    }
-    var nt=await gh("POST","git/trees",{base_tree:head.tree.sha,tree:tree});
-    var nc=await gh("POST","git/commits",{message:message,tree:nt.sha,parents:[ref.object.sha]});
-    try{ await gh("PATCH","git/refs/heads/"+br,{sha:nc.sha}); return nc.sha; }
-    catch(e){ if(e.status!==422||attempt) throw e; }   /* boshqa joydan saqlangan bo'lsa — qayta urinish */
-  }
+async function sbImg(dataUrl,name){
+  var blob=await (await fetch(dataUrl)).blob();
+  var path=slug(name)+"-"+uid()+".jpg";
+  var r=await fetch(SB_URL+"/storage/v1/object/fj-images/"+path,{method:"POST",
+    headers:Object.assign({"Content-Type":"image/jpeg"},SB_HDR),body:blob});
+  if(!r.ok) throw new Error("Rasm yuklanmadi ("+r.status+")");
+  return SB_URL+"/storage/v1/object/public/fj-images/"+path;
 }
 
-/* --- kirish oynasi --- */
-var keyFile=null;   /* admin/kalit.json (shifrlangan kalit) */
-function showLogin(mode,msg){
-  var L=$("#login"); L.hidden=false; document.body.classList.add("locked");
-  $("#lgSetupForm").hidden=mode!=="setup"; $("#lgPassForm").hidden=mode!=="pass";
-  $("#lgErr").textContent=msg||"";
-  setTimeout(function(){ var i=$(mode==="setup"?"#lgToken":"#lgPw"); if(i) i.focus(); },50);
-}
-function hideLogin(){ $("#login").hidden=true; document.body.classList.remove("locked"); }
-async function loadKeyFile(){
-  try{ var r=await fetch("kalit.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) return await r.json(); }catch(e){}
-  return null;
-}
-$("#lgPassForm").addEventListener("submit",async function(e){
-  e.preventDefault(); var pw=$("#lgPw").value, btn=e.target.querySelector("button[type=submit]");
-  $("#lgErr").textContent=""; btn.disabled=true; btn.textContent="Tekshirilmoqda...";
-  try{
-    var token=await decryptToken(keyFile,pw);
-    var s={repo:keyFile.repo||REPO_DEFAULT,branch:keyFile.branch||BRANCH_DEFAULT,token:token};
-    await gh("GET","",null,s);
-    localStorage.setItem(SESSION_KEY,JSON.stringify(s));
-    hideLogin(); await afterLogin();
-  }catch(x){ $("#lgErr").textContent=x&&x.name==="OperationError"?"Parol noto'g'ri":"Kirib bo'lmadi: "+(x.message||x); }
-  btn.disabled=false; btn.textContent="Kirish";
-});
-$("#lgSetupForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  var token=$("#lgToken").value.trim(), pw=$("#lgNewPw").value, pw2=$("#lgNewPw2").value, btn=e.target.querySelector("button[type=submit]");
-  $("#lgErr").textContent="";
-  if(pw.length<6) return $("#lgErr").textContent="Parol kamida 6 ta belgidan iborat bo'lsin";
-  if(pw!==pw2) return $("#lgErr").textContent="Parollar bir xil emas";
-  btn.disabled=true; btn.textContent="Sozlanmoqda...";
-  try{
-    var s={repo:REPO_DEFAULT,branch:BRANCH_DEFAULT,token:token};
-    await gh("GET","contents/data.json",null,s);           /* kalit ishlayotganini tekshirish */
-    localStorage.setItem(SESSION_KEY,JSON.stringify(s));
-    keyFile=await encryptToken(token,pw);
-    await ghCommit([{path:"admin/kalit.json",text:JSON.stringify(keyFile,null,2)+"\n"}],"Admin: parol sozlandi");
-    hideLogin(); toast("Tayyor! Endi har qanday qurilmada faqat parol bilan kirasiz"); await afterLogin();
-  }catch(x){
-    localStorage.removeItem(SESSION_KEY);
-    $("#lgErr").textContent=x.status===403||x.status===404?"Kalitga «Contents: Read and write» ruxsati va famous-jalyuzi repo berilmagan":"Bo'lmadi: "+(x.message||x);
-  }
-  btn.disabled=false; btn.textContent="Saqlash va kirish";
-});
-$("#lgReset").addEventListener("click",function(){ showLogin("setup"); });
-$("#bLogout").addEventListener("click",function(){
-  if(dirty&&!confirm("Saqlanmagan o'zgarishlar bor. Baribir chiqasizmi?")) return;
-  localStorage.removeItem(SESSION_KEY); location.reload();
-});
-
-/* yangi yuklangan rasmlarni (data:...) faylga aylantirish */
+/* yangi yuklangan rasmlarni (data:...) papkaga yuklash */
 async function persistImgsInList(arr,nameOf,saver){
   for(var i=0;i<arr.length;i++){
     var item=arr[i], nm=nameOf(item);
@@ -759,44 +640,26 @@ async function persistAllMedia(saver){
 var saving=false;
 async function publish(){
   if(saving) return;
-  if(!sess()) return showLogin(keyFile?"pass":"setup");
   if(!dirty){ toast("O'zgarish yo'q — hammasi saytda"); return; }
   saving=true; setBar("saving");
   try{
-    var snapshot=JSON.parse(JSON.stringify(data)), files=[], n=0;
-    var real=data; data=snapshot;                         /* rasmlar yo'li faqat muvaffaqiyatdan keyin almashadi */
-    await persistAllMedia(async function(dataUrl,name){
-      var path="images/"+slug(name)+"-"+uid()+".jpg"; files.push({path:path,b64:dataUrl.split(",")[1]}); n++; return path;
-    });
+    await persistAllMedia(sbImg);          /* yuklangan rasm qayta yuklanmaydi: yo'li darhol almashadi */
     data.updatedAt=new Date().toISOString();
-    files.push({path:"data.json",text:json()});
-    data=real;
-    await ghCommit(files,"Admin: sayt yangilandi"+(n?" ("+n+" ta rasm)":""));
-    data=snapshot; dirty=false; localStorage.removeItem(DRAFT);
-    renderAll(); setBar("live"); watchLive(snapshot.updatedAt);
+    await sbSave(data);
+    dirty=false; localStorage.removeItem(DRAFT);
+    renderAll(); setBar("ok"); toast("Saqlandi! Saytda darhol ko'rinadi ✓");
   }catch(e){
     console.error(e); setBar("dirty");
-    if(e.status===401){ localStorage.removeItem(SESSION_KEY); showLogin(keyFile?"pass":"setup","Qaytadan kiring: "+e.message); }
-    else toast("Saqlab bo'lmadi: "+(e.message||e.name),true);
+    try{ localStorage.setItem(DRAFT,JSON.stringify(data)); }catch(x){}
+    toast("Saqlab bo'lmadi: "+(e.message||e.name)+". Internetni tekshirib, qayta bosing",true);
   }
   saving=false;
-}
-/* saqlangandan keyin sayt yangilanishini kuzatish */
-function watchLive(stamp){
-  var tries=0;
-  (function poll(){
-    if(++tries>30) return setBar("ok");
-    fetch("../data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      if(d&&d.updatedAt===stamp){ setBar("ok"); toast("Saytda yangilandi ✓"); } else setTimeout(poll,5000);
-    }).catch(function(){ setTimeout(poll,5000); });
-  })();
 }
 function setBar(state){
   var b=$("#saveBar"), t=$("#saveTxt"), btn=$("#bSave2");
   b.className="savebar "+state;
   if(state==="dirty"){ t.textContent="Saqlanmagan o'zgarishlar bor"; btn.disabled=false; btn.textContent="💾 Saytga chiqarish"; }
   if(state==="saving"){ t.textContent="Saqlanmoqda..."; btn.disabled=true; btn.textContent="Saqlanmoqda..."; }
-  if(state==="live"){ t.textContent="Saqlandi ✓ Sayt ~1 daqiqada yangilanadi"; btn.disabled=true; btn.textContent="✓ Saqlandi"; }
   if(state==="ok"){ t.textContent="Hammasi saytda ✓"; btn.disabled=true; btn.textContent="✓ Saqlandi"; }
   setSt(t.textContent,state==="dirty"?"dirty":"ok");
 }
@@ -809,6 +672,7 @@ function download(){
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
 }
 $("#bPreview").addEventListener("click",function(){
+  if(!dirty) return window.open("../","_blank");
   try{ localStorage.setItem(PREVIEW,JSON.stringify(data)); }catch(e){ return toast("Ko'rib chiqish uchun xotira yetmadi. Avval saqlang",true); }
   window.open("../?preview=1","_blank");
 });
@@ -822,23 +686,14 @@ function draftBanner(draft){
   $("#dDrop").onclick=function(){ localStorage.removeItem(DRAFT); n.hidden=true; };
 }
 
-async function afterLogin(){
+(async function init(){
   setSt("Yuklanmoqda...");
-  try{ var d=await ghLoad(); if(d){ data=norm(d); } }catch(e){ toast("Ma'lumotni o'qib bo'lmadi: "+e.message,true); }
+  try{ var d=await sbLoad(); if(d&&d.settings) data=norm(d); }catch(e){ toast(e.message+". Zaxira ma'lumot ochildi",true); }
+  if(!data){ try{ var r=await fetch("../data.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) data=norm(await r.json()); }catch(e){} }
   if(!data) data=norm(null);
   dirty=false; renderAll(); setBar("ok");
   var draft=null; try{ draft=JSON.parse(localStorage.getItem(DRAFT)); }catch(e){}
   if(draft) draftBanner(draft);
-}
-
-(async function init(){
-  /* sahifa darhol ko'rinsin: saytdagi data.json bilan */
-  try{ var r=await fetch("../data.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) data=norm(await r.json()); }catch(e){}
-  if(!data) data=norm(null);
-  renderAll();
-  keyFile=await loadKeyFile();
-  if(sess()){ await afterLogin(); }
-  else showLogin(keyFile?"pass":"setup");
 })();
 })();
 </script>
