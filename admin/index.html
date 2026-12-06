@@ -10,6 +10,7 @@
 <style>
 :root{--green:#123a2b;--green-2:#1b4a37;--gold:#d4ac4c;--cream:#f6efdf;--line:#e3dccb;--ink:#1d2420;--muted:#6b6f68;--red:#a33030}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#f4f1ea;color:var(--ink)}
 button,input,select,textarea{font:inherit}
 .top{background:var(--green);color:#fff;position:sticky;top:0;z-index:10}
@@ -79,6 +80,20 @@ input[type=checkbox]{width:auto}
 .pvid span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .badge{display:inline-block;background:var(--cream);color:var(--green);border-radius:999px;padding:2px 7px;font-size:11px;font-weight:700;margin-left:4px}
 .err{color:var(--red);font-size:13px;font-weight:600;min-height:1em}
+.login{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#123a2b,#0c2a1f);display:grid;place-items:center;padding:16px;overflow:auto}
+.login__b{background:#fff;border-radius:18px;padding:30px;width:min(480px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.login__b h2{margin:6px 0 16px;color:var(--green);text-align:center}
+.login__logo{height:56px;display:block;margin:0 auto}
+.btn--big{padding:13px 18px;font-size:16px;width:100%}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+.steps-mini{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+.steps-mini a{text-decoration:none}
+body.locked{overflow:hidden}
+.savebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:14px;background:var(--green);color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.3);font-weight:700;font-size:14px;transition:transform .3s,opacity .3s}
+.savebar.ok{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.savebar.dirty{background:#7a4a00}
+.savebar.live{background:var(--green)}
+.panel{padding-bottom:90px}
 @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}.hide-sm{display:none}}
 </style>
 </head>
@@ -87,14 +102,12 @@ input[type=checkbox]{width:auto}
 <div class="top"><div class="top__in">
   <h1 style="display:flex;align-items:center;gap:10px"><img src="../images/logo.png" alt="" style="height:34px">Famous Jalyuzi · Admin</h1>
   <span class="st" id="st">Yuklanmoqda...</span>
-  <button class="btn btn--ghost" id="bGh">🔗 GitHub</button>
-  <button class="btn btn--ghost" id="bConnect">📁 Papkani ulash</button>
-  <button class="btn btn--ghost" id="bPreview">👁 Saytda ko'rish</button>
-  <button class="btn btn--ghost" id="bDownload" title="data.json faylini yuklab olish">⬇ data.json</button>
+  <button class="btn btn--ghost" id="bPreview">👁 Saytni ko'rish</button>
   <button class="btn btn--gold" id="bSave">💾 Saqlash</button>
+  <button class="btn btn--ghost btn--sm" id="bLogout" title="Shu qurilmadan chiqish">Chiqish</button>
 </div></div>
 
-<div class="note" id="note"></div>
+<div class="note" id="note" hidden></div>
 
 <div class="tabs" role="tablist">
   <button class="tab on" data-tab="prod">Pardalar</button>
@@ -168,6 +181,7 @@ input[type=checkbox]{width:auto}
 
   <section class="box" data-p="set" hidden>
     <form class="form" id="sForm"></form>
+    <p class="muted" style="margin:22px 0 0">Zaxira nusxa: <button type="button" class="btn btn--sm" id="bBackup">⬇ data.json yuklab olish</button></p>
   </section>
 </div>
 
@@ -202,18 +216,38 @@ input[type=checkbox]{width:auto}
   </form>
 </div></div>
 
-<div class="dlg" id="dGh"><div class="dlg__b">
-  <h2>GitHub orqali saqlash</h2>
-  <p class="muted" style="margin-top:-6px">Shu ulansa, internetdagi admin paneldan «Saqlash» bosilganda o'zgarishlar GitHub'ga yoziladi va sayt (Vercel / GitHub Pages) 1–2 daqiqada o'zi yangilanadi. Token faqat shu brauzerda saqlanadi.</p>
-  <form class="form" id="ghForm">
-    <label>Repo<input name="repo" placeholder="abdurahmonpy/famous-jalyuzi" required></label>
-    <label>Branch<input name="branch" placeholder="main"></label>
-    <label>GitHub token<input name="token" type="password" autocomplete="off" placeholder="github_pat_..." required></label>
-    <p class="muted" style="font-size:13px;margin:0">Token olish: GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → Generate. «Repository access»da faqat shu repoini tanlang, «Permissions → Contents»ni <b>Read and write</b> qiling.</p>
-    <p class="err" id="ghErr"></p>
-    <div class="acts"><button type="button" class="btn btn--red" id="ghOff">Uzish</button><button type="button" class="btn" data-x>Bekor</button><button class="btn btn--gold">Ulash</button></div>
-  </form>
-</div></div>
+<div class="login" id="login" hidden>
+  <div class="login__b">
+    <img src="../images/logo.png" alt="" class="login__logo">
+    <h2>Admin panel</h2>
+    <form id="lgPassForm" class="form" hidden>
+      <div id="lgPass" class="form">
+        <label>Parol<input id="lgPw" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn--gold btn--big" type="submit">Kirish</button>
+        <button type="button" class="linkbtn" id="lgReset">Parolni unutdim / qaytadan sozlash</button>
+      </div>
+    </form>
+    <form id="lgSetupForm" class="form" hidden>
+      <div id="lgSetup" class="form">
+        <p class="muted" style="margin:0">Bir martalik sozlash (1 daqiqa). Keyin istalgan qurilmada faqat parol bilan kirasiz.</p>
+        <ol class="steps-mini">
+          <li><a href="https://github.com/settings/personal-access-tokens/new?name=Famous+Jalyuzi+admin&amp;description=Sayt+admin+paneli+uchun&amp;expires_in=none&amp;contents=write" target="_blank" rel="noopener" class="btn btn--green btn--sm">GitHub'da kalit yaratish ↗</a></li>
+          <li>Ochilgan sahifada <b>Repository access → Only select repositories → famous-jalyuzi</b> ni tanlang va pastda <b>Generate token</b> ni bosing.</li>
+          <li>Chiqqan kalitni nusxalab, shu yerga qo'ying:</li>
+        </ol>
+        <label>Kalit (token)<input id="lgToken" autocomplete="off" placeholder="github_pat_..." required></label>
+        <div class="g2">
+          <label>Yangi parol<input id="lgNewPw" type="password" autocomplete="new-password" required></label>
+          <label>Parolni takrorlang<input id="lgNewPw2" type="password" autocomplete="new-password" required></label>
+        </div>
+        <button class="btn btn--gold btn--big" type="submit">Saqlash va kirish</button>
+      </div>
+    </form>
+    <p class="err" id="lgErr"></p>
+  </div>
+</div>
+
+<div class="savebar ok" id="saveBar"><span id="saveTxt">Hammasi saytda ✓</span><button class="btn btn--gold" id="bSave2" disabled>✓ Saqlandi</button></div>
 
 <div class="dlg" id="dCat"><div class="dlg__b">
   <h2>Toifa</h2>
@@ -242,7 +276,7 @@ input[type=checkbox]{width:auto}
 (function(){
 "use strict";
 var DRAFT="fj_admin_draft", PREVIEW="fj_preview";
-var data=null, dir=null, dirty=false, editP=null, editC=null, pImgs=[], pVids=[], cImgs=[];
+var data=null, dirty=false, editP=null, editC=null, pImgs=[], pVids=[], cImgs=[];
 
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -287,17 +321,11 @@ function norm(d){
 /* holat */
 function setSt(t,cls){var s=$("#st");s.textContent=t;s.className="st "+(cls||"")}
 function touch(){
-  dirty=true; setSt("Saqlanmagan o'zgarishlar bor","dirty");
+  dirty=true; setBar("dirty");
   try{localStorage.setItem(DRAFT,JSON.stringify(data))}catch(e){}
 }
 window.addEventListener("beforeunload",function(e){ if(dirty){e.preventDefault();e.returnValue=""} });
 
-function renderNote(){
-  var n=$("#note");
-  if(gh()) n.innerHTML="✅ GitHub ulangan: <b>"+esc(gh().repo)+"</b>. «Saqlash» bosilganda o'zgarishlar GitHub'ga yoziladi, sayt 1–2 daqiqada yangilanadi.";
-  else if(dir) n.innerHTML="✅ Papka ulangan: <b>"+esc(dir.name)+"</b>. «Saqlash» bosilganda <b>data.json</b> va rasmlar shu papkaga yoziladi.";
-  else n.innerHTML="Avval <b>📁 Papkani ulash</b> tugmasini bosib, sayt papkasini (<b>famous-jalyuzi</b>, ichida index.html turgan papka; <i>admin</i> papkasini emas) tanlang. Shunda «Saqlash» <b>data.json</b> ni to'g'ridan-to'g'ri yangilaydi. Ulanmasa, <b>⬇ data.json</b> orqali faylni yuklab olib, papkadagisi o'rniga qo'ying.";
-}
 
 /* rasmni kichraytirish (900px, jpeg) */
 function resize(file){
@@ -368,7 +396,7 @@ $("#pForm").addEventListener("submit",function(e){
   p.imgs=pImgs.slice(); p.img=pImgs[0]||"";
   if(pVids.length) p.videos=pVids.slice(); else delete p.videos;
   p.hidden=f.hidden.checked;
-  $("#dProd").classList.remove("open"); touch(); renderAll(); toast("Parda saqlandi (oxirida «💾 Saqlash» ni bosing)");
+  $("#dProd").classList.remove("open"); touch(); renderAll(); toast("O'zgarish kiritildi. Saytga chiqarish uchun pastdagi «Saytga chiqarish» ni bosing");
 });
 $("#pFile").addEventListener("change",async function(e){
   var fs=Array.prototype.slice.call(e.target.files);
@@ -553,7 +581,7 @@ $("#sForm").addEventListener("click",function(e){
   data.settings[k]=""; showPv("",$("#im_"+k),$("#ph_"+k)); touch();
 });
 
-function renderAll(){ fillCatSel($("#fCat"),$("#fCat").value,true); renderProd(); renderCats(); renderGal(); renderInfo(); renderVids(); renderInstallVids(); renderTexts(); renderSet(); renderNote(); }
+function renderAll(){ fillCatSel($("#fCat"),$("#fCat").value,true); renderProd(); renderCats(); renderGal(); renderInfo(); renderVids(); renderInstallVids(); renderTexts(); renderSet(); }
 
 /* tugmalar */
 document.addEventListener("click",function(e){
@@ -593,65 +621,124 @@ $("#fQ").addEventListener("input",renderProd);
 $$(".dlg").forEach(function(dl){ dl.addEventListener("click",function(e){ if(e.target===dl) dl.classList.remove("open"); }); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") $$(".dlg").forEach(function(dl){dl.classList.remove("open")}); });
 
-/* papka (File System Access API) */
-function idb(){return new Promise(function(res,rej){var r=indexedDB.open("fj_admin",1);r.onupgradeneeded=function(){r.result.createObjectStore("h")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
-function idbGet(){return idb().then(function(db){return new Promise(function(res){var q=db.transaction("h").objectStore("h").get("dir");q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
-function idbSet(h){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction("h","readwrite");tx.objectStore("h").put(h,"dir");tx.oncomplete=res;tx.onerror=res})}).catch(function(){})}
-async function perm(h,ask){ var o={mode:"readwrite"}; if(await h.queryPermission(o)==="granted") return true; return ask?(await h.requestPermission(o))==="granted":false; }
-async function readDirJson(h){ var fh=await h.getFileHandle("data.json"); return JSON.parse(await (await fh.getFile()).text()); }
-
-$("#bConnect").addEventListener("click",async function(){
-  if(typeof window.showDirectoryPicker!=="function") return toast("Bu brauzer papka ulashni qo'llamaydi. Chrome yoki Edge ishlating",true);
-  try{
-    var h=await window.showDirectoryPicker({mode:"readwrite"});
-    try{ await h.getFileHandle("index.html"); }catch(e){ if(!confirm("Bu papkada index.html yo'q. Baribir shu papkani ulaymi?")) return; }
-    dir=h; await idbSet(h);
-    try{ var d=await readDirJson(h); if(!dirty || confirm("Papkadagi data.json ni yuklaymi? (saqlanmagan o'zgarishlar yo'qoladi)")){ data=norm(d); dirty=false; localStorage.removeItem(DRAFT); setSt("data.json papkadan o'qildi","ok"); } }catch(e){}
-    renderAll(); toast("Papka ulandi");
-  }catch(e){ if(e&&e.name!=="AbortError") toast("Papkani ulab bo'lmadi",true); }
-});
-
-async function writeImg(dataUrl,name){
-  var imgs=await dir.getDirectoryHandle("images",{create:true});
-  var blob=await (await fetch(dataUrl)).blob();
-  var fn=slug(name)+"-"+uid()+".jpg";
-  var fh=await imgs.getFileHandle(fn,{create:true}); var w=await fh.createWritable(); await w.write(blob); await w.close();
-  return "images/"+fn;
-}
+/* ================= SAQLASH: GitHub orqali, foydalanuvchi uchun faqat parol =================
+   Bir marta: GitHub kalitini (token) qo'yasiz va parol tanlaysiz. Kalit parol bilan shifrlanib
+   admin/kalit.json fayliga yoziladi. Keyin istalgan qurilmada faqat parol bilan kirasiz.
+   «Saqlash» hamma o'zgarishni (rasmlar + data.json) BITTA commit qilib yuboradi, Vercel saytni
+   o'zi yangilaydi. */
+var REPO_DEFAULT="abdurahmonpy/famous-jalyuzi", BRANCH_DEFAULT="main";
+var SESSION_KEY="fj_admin_session";
 function json(){ return JSON.stringify(data,null,2)+"\n"; }
+function sess(){ try{ var s=JSON.parse(localStorage.getItem(SESSION_KEY)); return s&&s.token?s:null; }catch(e){ return null; } }
+function b64u8(u8){ var s=""; for(var i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s); }
+function u8b64(b){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+function b64utf8(s){ return b64u8(new TextEncoder().encode(s)); }
+function unb64utf8(s){ return new TextDecoder().decode(u8b64(s.replace(/\s/g,""))); }
 
-/* ---------- GitHub orqali saqlash (backendsiz) ---------- */
-var GH_KEY="fj_github";
-function gh(){ try{ var g=JSON.parse(localStorage.getItem(GH_KEY)); return g&&g.repo&&g.token?g:null; }catch(e){ return null; } }
-function b64utf8(s){ return btoa(unescape(encodeURIComponent(s))); }
-function unb64utf8(s){ return decodeURIComponent(escape(atob(s.replace(/\s/g,"")))); }
-async function ghApi(path,opt){
-  var g=gh(); opt=opt||{};
-  var r=await fetch("https://api.github.com/repos/"+g.repo+"/contents/"+path+(opt.method?"":"?ref="+encodeURIComponent(g.branch||"main")),{
-    method:opt.method||"GET",
-    headers:{"Authorization":"Bearer "+g.token,"Accept":"application/vnd.github+json"},
-    body:opt.body?JSON.stringify(opt.body):undefined
-  });
-  if(r.status===404&&!opt.method) return null;
+/* parol bilan shifrlash (PBKDF2 + AES-GCM) */
+async function pwKey(pw,salt){
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encryptToken(token,pw){
+  var salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},await pwKey(pw,salt),new TextEncoder().encode(token));
+  return {v:1,repo:REPO_DEFAULT,branch:BRANCH_DEFAULT,salt:b64u8(salt),iv:b64u8(iv),ct:b64u8(new Uint8Array(ct))};
+}
+async function decryptToken(k,pw){
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8b64(k.iv)},await pwKey(pw,u8b64(k.salt)),u8b64(k.ct));
+  return new TextDecoder().decode(pt);
+}
+
+/* GitHub API */
+async function gh(method,path,body,s){
+  s=s||sess();
+  var r=await fetch("https://api.github.com/repos/"+s.repo+"/"+path,{method:method,
+    headers:{"Authorization":"Bearer "+s.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
+    body:body?JSON.stringify(body):undefined});
+  if(r.status===404&&method==="GET") return null;
   var j=await r.json().catch(function(){return {}});
-  if(!r.ok) throw new Error((j&&j.message)||("GitHub xatosi "+r.status));
+  if(!r.ok){ var e=new Error(r.status===401?"Kalit (token) eskirgan yoki noto'g'ri":(j&&j.message)||("GitHub xatosi "+r.status)); e.status=r.status; throw e; }
   return j;
 }
-async function ghPut(path,b64,msg){
-  var g=gh(), cur=await ghApi(path);
-  var body={message:msg,content:b64,branch:g.branch||"main"}; if(cur&&cur.sha) body.sha=cur.sha;
-  return ghApi(path,{method:"PUT",body:body});
+async function ghLoad(){
+  var s=sess(), f=await gh("GET","contents/data.json?ref="+encodeURIComponent(s.branch));
+  return f?JSON.parse(unb64utf8(f.content)):null;
 }
-async function ghImg(dataUrl,name){
-  var fn=slug(name)+"-"+uid()+".jpg";
-  await ghPut("images/"+fn,dataUrl.split(",")[1],"Admin: rasm "+fn);
-  return "images/"+fn;
+async function ghCommit(files,message){
+  /* files: [{path, b64}] yoki [{path, text}] — hammasi bitta commit */
+  var s=sess(), br=encodeURIComponent(s.branch);
+  for(var attempt=0;attempt<2;attempt++){
+    var ref=await gh("GET","git/ref/heads/"+br);
+    var head=await gh("GET","git/commits/"+ref.object.sha);
+    var tree=[];
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      var blob=await gh("POST","git/blobs",f.b64!=null?{content:f.b64,encoding:"base64"}:{content:f.text,encoding:"utf-8"});
+      tree.push({path:f.path,mode:"100644",type:"blob",sha:blob.sha});
+    }
+    var nt=await gh("POST","git/trees",{base_tree:head.tree.sha,tree:tree});
+    var nc=await gh("POST","git/commits",{message:message,tree:nt.sha,parents:[ref.object.sha]});
+    try{ await gh("PATCH","git/refs/heads/"+br,{sha:nc.sha}); return nc.sha; }
+    catch(e){ if(e.status!==422||attempt) throw e; }   /* boshqa joydan saqlangan bo'lsa — qayta urinish */
+  }
 }
-async function ghLoad(){ var f=await ghApi("data.json"); return f?JSON.parse(unb64utf8(f.content)):null; }
-async function persistImgsInList(arr,namePrefix,saver){
+
+/* --- kirish oynasi --- */
+var keyFile=null;   /* admin/kalit.json (shifrlangan kalit) */
+function showLogin(mode,msg){
+  var L=$("#login"); L.hidden=false; document.body.classList.add("locked");
+  $("#lgSetupForm").hidden=mode!=="setup"; $("#lgPassForm").hidden=mode!=="pass";
+  $("#lgErr").textContent=msg||"";
+  setTimeout(function(){ var i=$(mode==="setup"?"#lgToken":"#lgPw"); if(i) i.focus(); },50);
+}
+function hideLogin(){ $("#login").hidden=true; document.body.classList.remove("locked"); }
+async function loadKeyFile(){
+  try{ var r=await fetch("kalit.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) return await r.json(); }catch(e){}
+  return null;
+}
+$("#lgPassForm").addEventListener("submit",async function(e){
+  e.preventDefault(); var pw=$("#lgPw").value, btn=e.target.querySelector("button[type=submit]");
+  $("#lgErr").textContent=""; btn.disabled=true; btn.textContent="Tekshirilmoqda...";
+  try{
+    var token=await decryptToken(keyFile,pw);
+    var s={repo:keyFile.repo||REPO_DEFAULT,branch:keyFile.branch||BRANCH_DEFAULT,token:token};
+    await gh("GET","",null,s);
+    localStorage.setItem(SESSION_KEY,JSON.stringify(s));
+    hideLogin(); await afterLogin();
+  }catch(x){ $("#lgErr").textContent=x&&x.name==="OperationError"?"Parol noto'g'ri":"Kirib bo'lmadi: "+(x.message||x); }
+  btn.disabled=false; btn.textContent="Kirish";
+});
+$("#lgSetupForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var token=$("#lgToken").value.trim(), pw=$("#lgNewPw").value, pw2=$("#lgNewPw2").value, btn=e.target.querySelector("button[type=submit]");
+  $("#lgErr").textContent="";
+  if(pw.length<6) return $("#lgErr").textContent="Parol kamida 6 ta belgidan iborat bo'lsin";
+  if(pw!==pw2) return $("#lgErr").textContent="Parollar bir xil emas";
+  btn.disabled=true; btn.textContent="Sozlanmoqda...";
+  try{
+    var s={repo:REPO_DEFAULT,branch:BRANCH_DEFAULT,token:token};
+    await gh("GET","contents/data.json",null,s);           /* kalit ishlayotganini tekshirish */
+    localStorage.setItem(SESSION_KEY,JSON.stringify(s));
+    keyFile=await encryptToken(token,pw);
+    await ghCommit([{path:"admin/kalit.json",text:JSON.stringify(keyFile,null,2)+"\n"}],"Admin: parol sozlandi");
+    hideLogin(); toast("Tayyor! Endi har qanday qurilmada faqat parol bilan kirasiz"); await afterLogin();
+  }catch(x){
+    localStorage.removeItem(SESSION_KEY);
+    $("#lgErr").textContent=x.status===403||x.status===404?"Kalitga «Contents: Read and write» ruxsati va famous-jalyuzi repo berilmagan":"Bo'lmadi: "+(x.message||x);
+  }
+  btn.disabled=false; btn.textContent="Saqlash va kirish";
+});
+$("#lgReset").addEventListener("click",function(){ showLogin("setup"); });
+$("#bLogout").addEventListener("click",function(){
+  if(dirty&&!confirm("Saqlanmagan o'zgarishlar bor. Baribir chiqasizmi?")) return;
+  localStorage.removeItem(SESSION_KEY); location.reload();
+});
+
+/* yangi yuklangan rasmlarni (data:...) faylga aylantirish */
+async function persistImgsInList(arr,nameOf,saver){
   for(var i=0;i<arr.length;i++){
-    var item=arr[i];
-    var nm=typeof namePrefix==="function"?namePrefix(item):namePrefix;
+    var item=arr[i], nm=nameOf(item);
     if(Array.isArray(item.imgs)){
       for(var m=0;m<item.imgs.length;m++){ if(item.imgs[m]&&item.imgs[m].indexOf("data:")===0) item.imgs[m]=await saver(item.imgs[m],nm); }
       item.img=item.imgs[0]||"";
@@ -667,67 +754,91 @@ async function persistAllMedia(saver){
     if(data.settings[k]&&data.settings[k].indexOf("data:")===0) data.settings[k]=await saver(data.settings[k],nm);
   }
 }
-async function saveGitHub(){
-  setSt("GitHub'ga saqlanmoqda...");
-  await persistAllMedia(ghImg);
-  await ghPut("data.json",b64utf8(json()),"Admin: ma'lumotlar yangilandi");
-  dirty=false; localStorage.removeItem(DRAFT); setSt("Saqlandi ✓","ok"); renderAll();
-  toast("Saqlandi! Sayt 1–2 daqiqada yangilanadi");
-}
-function openGh(){
-  var g=gh()||{}, f=$("#ghForm");
-  f.repo.value=g.repo||"abdurahmonpy/famous-jalyuzi"; f.branch.value=g.branch||"main"; f.token.value=g.token||""; $("#ghErr").textContent="";
-  $("#dGh").classList.add("open");
-}
-$("#bGh").addEventListener("click",openGh);
-$("#ghOff").addEventListener("click",function(){ localStorage.removeItem(GH_KEY); $("#dGh").classList.remove("open"); renderNote(); toast("GitHub uzildi"); });
-$("#ghForm").addEventListener("submit",async function(e){
-  e.preventDefault(); var f=e.target;
-  var g={repo:f.repo.value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$|\/$/g,""),branch:f.branch.value.trim()||"main",token:f.token.value.trim()};
-  localStorage.setItem(GH_KEY,JSON.stringify(g)); $("#ghErr").textContent="Tekshirilmoqda...";
-  try{
-    var d=await ghLoad(); if(!d) throw new Error("Repoda data.json topilmadi");
-    $("#dGh").classList.remove("open");
-    if(!dirty){ data=norm(d); renderAll(); }
-    renderNote(); setSt("GitHub ulandi","ok"); toast("GitHub ulandi. Endi «Saqlash» saytni yangilaydi");
-  }catch(x){ localStorage.removeItem(GH_KEY); $("#ghErr").textContent="Ulanmadi: "+(x.message||x); }
-});
 
-$("#bSave").addEventListener("click",async function(){
-  if(gh()){ try{ await saveGitHub(); }catch(e){ console.error(e); setSt("Saqlanmadi","dirty"); toast("Saqlab bo'lmadi: "+(e.message||e.name),true); } return; }
-  if(!dir && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){ toast("Internetda saqlash uchun avval «🔗 GitHub» ni ulang"); return openGh(); }
-  if(!dir){ toast("Papka ulanmagan: data.json yuklab olinmoqda. Uni sayt papkasidagi data.json o'rniga qo'ying"); return download(); }
+/* --- SAQLASH (saytga chiqarish) --- */
+var saving=false;
+async function publish(){
+  if(saving) return;
+  if(!sess()) return showLogin(keyFile?"pass":"setup");
+  if(!dirty){ toast("O'zgarish yo'q — hammasi saytda"); return; }
+  saving=true; setBar("saving");
   try{
-    if(!(await perm(dir,true))) return toast("Papkaga yozishga ruxsat berilmadi",true);
-    setSt("Saqlanmoqda...");
-    await persistAllMedia(writeImg);
-    var fh=await dir.getFileHandle("data.json",{create:true}); var w=await fh.createWritable(); await w.write(json()); await w.close();
-    dirty=false; localStorage.removeItem(DRAFT); setSt("Saqlandi ✓","ok"); renderAll(); toast("Saqlandi: data.json va rasmlar papkaga yozildi");
-  }catch(e){ console.error(e); setSt("Saqlanmadi","dirty"); toast("Saqlab bo'lmadi: "+(e.message||e.name),true); }
-});
+    var snapshot=JSON.parse(JSON.stringify(data)), files=[], n=0;
+    var real=data; data=snapshot;                         /* rasmlar yo'li faqat muvaffaqiyatdan keyin almashadi */
+    await persistAllMedia(async function(dataUrl,name){
+      var path="images/"+slug(name)+"-"+uid()+".jpg"; files.push({path:path,b64:dataUrl.split(",")[1]}); n++; return path;
+    });
+    data.updatedAt=new Date().toISOString();
+    files.push({path:"data.json",text:json()});
+    data=real;
+    await ghCommit(files,"Admin: sayt yangilandi"+(n?" ("+n+" ta rasm)":""));
+    data=snapshot; dirty=false; localStorage.removeItem(DRAFT);
+    renderAll(); setBar("live"); watchLive(snapshot.updatedAt);
+  }catch(e){
+    console.error(e); setBar("dirty");
+    if(e.status===401){ localStorage.removeItem(SESSION_KEY); showLogin(keyFile?"pass":"setup","Qaytadan kiring: "+e.message); }
+    else toast("Saqlab bo'lmadi: "+(e.message||e.name),true);
+  }
+  saving=false;
+}
+/* saqlangandan keyin sayt yangilanishini kuzatish */
+function watchLive(stamp){
+  var tries=0;
+  (function poll(){
+    if(++tries>30) return setBar("ok");
+    fetch("../data.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.updatedAt===stamp){ setBar("ok"); toast("Saytda yangilandi ✓"); } else setTimeout(poll,5000);
+    }).catch(function(){ setTimeout(poll,5000); });
+  })();
+}
+function setBar(state){
+  var b=$("#saveBar"), t=$("#saveTxt"), btn=$("#bSave2");
+  b.className="savebar "+state;
+  if(state==="dirty"){ t.textContent="Saqlanmagan o'zgarishlar bor"; btn.disabled=false; btn.textContent="💾 Saytga chiqarish"; }
+  if(state==="saving"){ t.textContent="Saqlanmoqda..."; btn.disabled=true; btn.textContent="Saqlanmoqda..."; }
+  if(state==="live"){ t.textContent="Saqlandi ✓ Sayt ~1 daqiqada yangilanadi"; btn.disabled=true; btn.textContent="✓ Saqlandi"; }
+  if(state==="ok"){ t.textContent="Hammasi saytda ✓"; btn.disabled=true; btn.textContent="✓ Saqlandi"; }
+  setSt(t.textContent,state==="dirty"?"dirty":"ok");
+}
+$("#bSave").addEventListener("click",publish);
+$("#bSave2").addEventListener("click",publish);
+document.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){ e.preventDefault(); publish(); } });
+
 function download(){
   var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([json()],{type:"application/json"})); a.download="data.json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
 }
-$("#bDownload").addEventListener("click",download);
 $("#bPreview").addEventListener("click",function(){
-  try{ localStorage.setItem(PREVIEW,JSON.stringify(data)); }catch(e){ return toast("Ko'rib chiqish uchun xotira yetmadi (rasmlar juda ko'p). Avval saqlang",true); }
+  try{ localStorage.setItem(PREVIEW,JSON.stringify(data)); }catch(e){ return toast("Ko'rib chiqish uchun xotira yetmadi. Avval saqlang",true); }
   window.open("../?preview=1","_blank");
 });
+document.addEventListener("click",function(e){ if(e.target.id==="bBackup") download(); });
 
-/* boshlash: qoralama → ulangan papka → data.json (server orqali) */
-(async function init(){
+/* --- qoralama: oldingi safar saqlanmay qolgan o'zgarishlar --- */
+function draftBanner(draft){
+  var n=$("#note"); n.hidden=false;
+  n.innerHTML="Oldingi safar <b>saqlanmay qolgan o'zgarishlar</b> topildi. <button class='btn btn--sm btn--gold' id='dUse'>Davom ettirish</button> <button class='btn btn--sm' id='dDrop'>O'chirib yuborish</button>";
+  $("#dUse").onclick=function(){ data=norm(draft); dirty=true; renderAll(); setBar("dirty"); n.hidden=true; };
+  $("#dDrop").onclick=function(){ localStorage.removeItem(DRAFT); n.hidden=true; };
+}
+
+async function afterLogin(){
+  setSt("Yuklanmoqda...");
+  try{ var d=await ghLoad(); if(d){ data=norm(d); } }catch(e){ toast("Ma'lumotni o'qib bo'lmadi: "+e.message,true); }
+  if(!data) data=norm(null);
+  dirty=false; renderAll(); setBar("ok");
   var draft=null; try{ draft=JSON.parse(localStorage.getItem(DRAFT)); }catch(e){}
-  var h=await idbGet(); if(h){ dir=h; }
-  if(draft){ data=norm(draft); dirty=true; setSt("Saqlanmagan qoralama tiklandi","dirty"); }
-  else{
-    if(gh()){ try{ var gd=await ghLoad(); if(gd){ data=norm(gd); setSt("GitHub'dan o'qildi","ok"); } }catch(e){ console.warn(e); } }
-    if(!data && dir && await perm(dir,false)){ try{ data=norm(await readDirJson(dir)); setSt("data.json papkadan o'qildi","ok"); }catch(e){} }
-    if(!data){ try{ var r=await fetch("../data.json?v="+Date.now(),{cache:"no-store"}); if(r.ok){ data=norm(await r.json()); setSt("data.json o'qildi","ok"); } }catch(e){} }
-    if(!data){ data=norm(null); setSt("data.json topilmadi: papkani ulang","dirty"); }
-  }
-  if(dir && !(await perm(dir,false))) $("#note").dataset.reconnect="1";
+  if(draft) draftBanner(draft);
+}
+
+(async function init(){
+  /* sahifa darhol ko'rinsin: saytdagi data.json bilan */
+  try{ var r=await fetch("../data.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) data=norm(await r.json()); }catch(e){}
+  if(!data) data=norm(null);
   renderAll();
+  keyFile=await loadKeyFile();
+  if(sess()){ await afterLogin(); }
+  else showLogin(keyFile?"pass":"setup");
 })();
 })();
 </script>

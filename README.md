@@ -24,23 +24,20 @@ Backend yo'q. Barcha ma'lumot bitta **`data.json`** faylida saqlanadi.
 
 ## Admin panel
 
-1. Chrome yoki Edge'da `/admin` sahifasini oching (`admin/index.html`).
-2. **📁 Papkani ulash** → sayt papkasini tanlang (bir marta).
-3. **Pardalar** → «+ Yangi parda qo'shish»: nomi, toifa, narx (m²), tavsif, rasm.
-4. **Toifalar** → yangi toifa; «Bosh sahifada» belgisi qo'yilganlar «Eng xaridorgir toifalar» blokida chiqadi.
-5. **Ishlarimiz (rasmlar)** → o'rnatilgan ishlar rasmlari va izohi. Saytdagi «Bizning ishlar» galereyasida chiqadi (bosilsa kattalashadi).
-6. **O'rnatish va hududlar** → o'rnatish qadamlari, o'lchash maslahatlari va xizmat hududlari (joy nomlari). Har qatorda bitta; qadam va maslahatlar `Sarlavha | matn` ko'rinishida.
-7. **Instagram videolar** → Reels yoki post havolasini qo'ying (`https://www.instagram.com/reel/...`). Saytdagi «Video-gidlar» bo'limida chiqadi.
-8. **Sozlamalar** → telefon, manzil, Telegram, Instagram, xarita, bosh sahifa rasmi.
-9. **👁 Saytda ko'rish** → saqlamasdan oldin natijani ko'rish.
-10. **💾 Saqlash** → `data.json` va rasmlar papkaga yoziladi.
+Manzil: **https://famous-jalyuzi.vercel.app/admin** (istalgan qurilmadan, telefondan ham).
 
-Papka ulanmasa, **⬇ data.json** tugmasi faylni yuklab beradi: uni papkadagi `data.json` o'rniga qo'ying.
+**Bir martalik sozlash** (birinchi kirishda o'zi so'raydi):
+1. «GitHub'da kalit yaratish» tugmasini bosing.
+2. *Repository access → Only select repositories → famous-jalyuzi* ni tanlab, **Generate token** ni bosing.
+3. Kalitni admin panelga qo'ying va parol o'ylab toping.
 
-## Hostingga joylash
+Shundan keyin har safar **faqat parol** bilan kirasiz.
 
-Yuklang: `index.html`, `style.css`, `app.js`, `data.json`, `images/`.
-**`/admin` faqat kompyuteringizda ishlaydi**: hostingda ochiladi, lekin u yerdan saqlab bo'lmaydi. Har gal o'zgartirgandan keyin yangi `data.json` va `images/` ni hostingga qayta yuklang.
+**Ishlash tartibi:** pardalarni, rasmlarni, videolarni va matnlarni o'zgartirasiz. Pastda «Saqlanmagan o'zgarishlar bor» paneli chiqadi, **💾 Saytga chiqarish** ni bosasiz (yoki Ctrl+S). Sayt taxminan 1 daqiqada o'zi yangilanadi. Admin panel «Saytda yangilandi ✓» deb xabar beradi.
+
+- Parolni unutsangiz: kirish oynasida «Parolni unutdim / qaytadan sozlash».
+- Zaxira nusxa: *Sozlamalar va rasmlar* bo'limining pastida «⬇ data.json yuklab olish».
+- Ma'lumotlar `data.json` faylida, rasmlar `images/` papkasida saqlanadi. Har bir saqlash GitHub'da bitta commit bo'ladi.
 
 ## Buyurtmalar (arizalar)
 
