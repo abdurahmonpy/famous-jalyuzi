@@ -472,3 +472,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .ivids .h3{text-align:center;margin-bottom:6px}
 .measure__img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:0 auto 10px}
 .sex__img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r);box-shadow:var(--sh)}
+
+/* batafsil oyna: yopish tugmasi doim ko'rinsin (rasm ustida, aylantirganda ham) */
+.dmodal .modal__x{position:fixed;top:14px;right:14px;z-index:80;width:44px;height:44px;border-radius:50%;background:rgba(12,42,31,.9);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85)}
+.dmodal .modal__x:hover{background:var(--green)}
+body.noscroll{overflow:hidden}
+@media (max-width:640px){
+  .dmodal{padding:10px;place-items:start center}
+  .dmodal__box{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);margin-top:0}
+  .dmodal .modal__x{top:18px;right:18px}
+}

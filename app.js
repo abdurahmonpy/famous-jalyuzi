@@ -491,16 +491,24 @@ function openDetail(id){
   }
 
   renderDetailStage();
+  var wasOpen=detailModal.classList.contains("open");
   detailModal.classList.add("open");
   detailModal.setAttribute("aria-hidden","false");
+  document.body.classList.add("noscroll");
+  $(".dmodal__box").scrollTop=0;
+  /* telefondagi «Orqaga» tugmasi saytdan chiqib ketmasin, oynani yopsin */
+  if(!wasOpen){ try{ history.pushState({fjDetail:1},""); }catch(e){} }
 }
 
-function closeDetail(){
+function closeDetail(fromHistory){
   if(!detailModal.classList.contains("open")) return;
   detailModal.classList.remove("open");
   detailModal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("noscroll");
   $("#dStage").innerHTML="";
+  if(!fromHistory && history.state && history.state.fjDetail){ try{ history.back(); }catch(e){} }
 }
+window.addEventListener("popstate",function(){ closeDetail(true); });
 
 function renderAll(){ renderHero(); renderFeatured(); renderChips(); renderGrid(); renderCalc(); renderGallery(); renderSteps(); renderVideos(); renderContacts(); renderAreas(); renderTexts(); }
 
