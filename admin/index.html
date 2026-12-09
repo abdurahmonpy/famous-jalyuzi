@@ -649,15 +649,26 @@ async function persistAllMedia(saver){
 }
 
 /* --- SAQLASH (saytga chiqarish) --- */
-var saving=false;
+var saving=false, loadedStamp=null;
 async function publish(){
   if(saving) return;
   if(!dirty){ toast("O'zgarish yo'q — hammasi saytda"); return; }
   saving=true; setBar("saving");
   try{
+    /* boshqa oyna/qurilmada saqlangan bo'lsa: u yerdagi yangi bo'limlar o'chib ketmasin */
+    var remote=null; try{ remote=await sbLoad(); }catch(x){}
+    if(remote){
+      if(loadedStamp && remote.updatedAt && remote.updatedAt!==loadedStamp &&
+         !confirm("Sayt boshqa joyda (boshqa oyna yoki telefonda) o'zgartirilgan.\n\n«OK» — baribir sizning o'zgarishlaringiz saqlansin.\n«Bekor» — saqlamay turish (sahifani yangilab, qaytadan o'zgartiring).")){
+        saving=false; setBar("dirty"); return;
+      }
+      Object.keys(remote).forEach(function(k){ if(!(k in data)) data[k]=remote[k]; });
+      if(remote.settings) Object.keys(remote.settings).forEach(function(k){ if(!(k in data.settings)) data.settings[k]=remote.settings[k]; });
+    }
     await persistAllMedia(sbImg);          /* yuklangan rasm qayta yuklanmaydi: yo'li darhol almashadi */
     data.updatedAt=new Date().toISOString();
     await sbSave(data);
+    loadedStamp=data.updatedAt;
     dirty=false; localStorage.removeItem(DRAFT);
     renderAll(); setBar("ok"); toast("Saqlandi! Saytda darhol ko'rinadi ✓");
   }catch(e){
@@ -700,7 +711,7 @@ function draftBanner(draft){
 
 (async function init(){
   setSt("Yuklanmoqda...");
-  try{ var d=await sbLoad(); if(d&&d.settings) data=norm(d); }catch(e){ toast(e.message+". Zaxira ma'lumot ochildi",true); }
+  try{ var d=await sbLoad(); if(d&&d.settings){ data=norm(d); loadedStamp=d.updatedAt||null; } }catch(e){ toast(e.message+". Zaxira ma'lumot ochildi",true); }
   if(!data){ try{ var r=await fetch("../data.json?v="+Date.now(),{cache:"no-store"}); if(r.ok) data=norm(await r.json()); }catch(e){} }
   if(!data) data=norm(null);
   dirty=false; renderAll(); setBar("ok");

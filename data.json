@@ -649,15 +649,14 @@
       "c2": "#f3ece0",
       "id": "plisse-krem",
       "cat": "plisse",
-      "img": "images/krem-plisse.jpg",
+      "img": "images/yogoch-rom-plisse.jpg",
       "desc": "Yumshoq yorug'lik, har qanday interyerga mos.",
       "imgs": [
-        "images/krem-plisse.jpg",
         "images/yogoch-rom-plisse.jpg",
         "images/plisse-krem-2.jpg"
       ],
       "name": "Plisse Krem",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
@@ -1233,7 +1232,7 @@
         "images/plisse-11.jpg"
       ],
       "name": "Plisse 11",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
@@ -1261,7 +1260,7 @@
         "images/plisse-13.jpg"
       ],
       "name": "Plisse 13",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
@@ -1272,24 +1271,25 @@
       "img": "images/plisse-14.jpg",
       "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
-        "images/plisse-14.jpg"
+        "images/plisse-14.jpg",
+        "https://ailtafcqxbmbygucwtqk.supabase.co/storage/v1/object/public/fj-images/plisse-14-mxfq4i1tcxp4.jpg"
       ],
       "name": "Plisse 14",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
-      "c1": "#9a9690",
-      "c2": "#dcd9d3",
+      "c1": "#eae8e6",
+      "c2": "#1a1a1a",
       "id": "plisse-15",
       "cat": "plisse",
-      "img": "images/plisse-15.jpg",
+      "img": "https://ailtafcqxbmbygucwtqk.supabase.co/storage/v1/object/public/fj-images/plisse-15-mxfq4jwai4rp.jpg",
       "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
-        "images/plisse-15.jpg"
+        "https://ailtafcqxbmbygucwtqk.supabase.co/storage/v1/object/public/fj-images/plisse-15-mxfq4jwai4rp.jpg"
       ],
       "name": "Plisse 15",
-      "price": 140000,
+      "price": 250000,
       "hidden": false
     },
     {
@@ -1307,8 +1307,8 @@
       "hidden": false
     },
     {
-      "c1": "#9a9690",
-      "c2": "#dcd9d3",
+      "c1": "#eed7b4",
+      "c2": "#27272f",
       "id": "plisse-17",
       "cat": "plisse",
       "img": "images/plisse-17.jpg",
@@ -1317,12 +1317,12 @@
         "images/plisse-17.jpg"
       ],
       "name": "Plisse 17",
-      "price": 140000,
+      "price": 250000,
       "hidden": false
     },
     {
-      "c1": "#9a9690",
-      "c2": "#dcd9d3",
+      "c1": "#f6f3ee",
+      "c2": "#393c41",
       "id": "plisse-18",
       "cat": "plisse",
       "img": "images/plisse-18.jpg",
@@ -1331,12 +1331,12 @@
         "images/plisse-18.jpg"
       ],
       "name": "Plisse 18",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
-      "c1": "#9a9690",
-      "c2": "#dcd9d3",
+      "c1": "#feeed7",
+      "c2": "#290b00",
       "id": "plisse-19",
       "cat": "plisse",
       "img": "images/plisse-19.jpg",
@@ -1345,7 +1345,7 @@
         "images/plisse-19.jpg"
       ],
       "name": "Plisse 19",
-      "price": 140000,
+      "price": 150000,
       "hidden": false
     },
     {
@@ -1516,7 +1516,7 @@
     "leadEndpoint": "",
     "workshopText": "Barcha pardalar va jalyuzilar o'zimizning seximiz, zamonaviy uskunalarda tayyorlanadi. Jamomiz bilan uyingizga kelib bepul o'lchab beradi, tayyor mahsulotni o'zimiz  o'rnatadib beramiz ."
   },
-  "updatedAt": "2026-12-09T03:47:29.607229+00:00",
+  "updatedAt": "2026-12-09T13:53:42.760289+00:00",
   "categories": [
     {
       "c1": "#1f2a3a",
