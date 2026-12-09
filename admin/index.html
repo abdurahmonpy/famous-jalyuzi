@@ -160,6 +160,9 @@ body.locked{overflow:hidden}
       <label>«Bizning Sex» ko'rsatkichlari — har qatorda bitta: <i>Qiymat | izoh</i><textarea rows="5" data-i="stats"></textarea></label>
       <label>Xizmat hududlari (joy nomlari) — har qatorda bitta<textarea rows="7" data-i="areas"></textarea></label>
       <label>Hududlar ostidagi izoh<input data-i="areasNote"></label>
+      <label>Do'konlar (filiallar) — har qatorda bitta: <i>Nomi | Manzil | Google Maps havolasi</i>
+        <textarea rows="4" data-i="branches" placeholder="1-do'kon | Olmazor tumani, ... | https://maps.google.com/maps?q=41.34,69.16"></textarea></label>
+      <p class="muted" style="margin:-6px 0 0;font-size:13px">Google Maps'da joyni bosib turing → «Ulashish» → havolani nusxalang. Saytda har bir do'kon xaritada va «Yo'l ko'rsatish» tugmasi bilan chiqadi.</p>
     </form>
     <hr style="border:0;border-top:1px solid #eee7d8;margin:22px 0">
     <h3 style="margin:0 0 10px;color:var(--green)">O'rnatish videolari</h3>
@@ -282,7 +285,7 @@ function norm(d){
       {title:"Kafolat",text:"har bir mahsulotga"}
     ];
   }
-  ["categories","products","videos","installVideos","gallery","steps","measureTips","stats","areas"].forEach(function(k){ d[k]=d[k]||[]; });
+  ["categories","products","videos","installVideos","gallery","steps","measureTips","stats","areas","branches"].forEach(function(k){ d[k]=d[k]||[]; });
   return d;
 }
 
@@ -456,10 +459,18 @@ function renderInfo(){
   $("[data-i=stats]").value=toLines(data.stats);
   $("[data-i=areas]").value=toLines(data.areas);
   $("[data-i=areasNote]").value=data.settings.areasNote||"";
+  $("[data-i=branches]").value=(data.branches||[]).map(function(b){ return [b.name||"",b.address||"",b.map||""].join(" | "); }).join("\n");
 }
 $("#iForm").addEventListener("input",function(e){
   var k=e.target.dataset.i; if(!k) return; var v=e.target.value;
   if(k==="areasNote") data.settings.areasNote=v;
+  else if(k==="branches") data.branches=v.split("\n").map(function(l){
+    l=l.trim(); if(!l) return null;
+    var parts=l.split("|").map(function(x){return x.trim()});
+    var url=parts.filter(function(x){return /^https?:\/\//.test(x)})[0]||"";
+    var rest=parts.filter(function(x){return x!==url});
+    return {name:rest[0]||"",address:rest[1]||"",map:url};
+  }).filter(Boolean);
   else if(k==="areas") data.areas=v.split("\n").map(function(x){return x.trim()}).filter(Boolean);
   else data[k]=fromPairs(v);
   touch();
@@ -493,6 +504,7 @@ var TEXT_FIELDS=[
   ["storeKicker","Do'kon kichik sarlavha","Do'konimiz"],
   ["storeTitle","Do'kon sarlavhasi","Do'konimizga keling yoki qo'ng'iroq qiling"],
   ["areasTitle","Xizmat hududlari sarlavhasi","Xizmat hududlari"],
+  ["branchesTitle","Do'konlar xaritasi sarlavhasi","Do'konlarimiz xaritada"],
   ["orderTitle","Buyurtma oynasi sarlavhasi","Bepul o'lchovga buyurtma"],
   ["orderSub","Buyurtma oynasi ostidagi matn","Raqamingizni qoldiring, usta siz bilan bog'lanadi."]
 ];

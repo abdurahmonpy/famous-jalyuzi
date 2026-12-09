@@ -268,8 +268,38 @@ function renderContacts(){
   if(hasMap) map.innerHTML='<iframe src="'+esc(u)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Xarita"></iframe>';
   var si=$("#storeImg"); si.hidden=!s.storeImg; if(s.storeImg) si.src=s.storeImg;
   map.hidden=!hasMap && !!s.storeImg;
+  renderBranches();
   $("#year").textContent=new Date().getFullYear();
 }
+
+/* do'kon filiallari: har biri xaritada, «Yo'l ko'rsatish» bilan */
+var branchIdx=0;
+function geo(url){
+  var m=String(url||"").match(/[?&](?:q|ll|query|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || String(url||"").match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  return m?{lat:m[1],lng:m[2]}:null;
+}
+function branches(){ return (D.branches||[]).filter(function(b){ return b && (geo(b.map)||b.address); }); }
+function renderBranches(){
+  var list=branches(), box=$("#branches");
+  if(!box) return;
+  box.hidden=!list.length;
+  if(!list.length) return;
+  if(branchIdx>=list.length) branchIdx=0;
+  $("#branchList").innerHTML=list.map(function(b,i){
+    var g=geo(b.map), dir=g?"https://www.google.com/maps/dir/?api=1&destination="+g.lat+","+g.lng:(b.map||"");
+    return '<li class="branch'+(i===branchIdx?" on":"")+'" data-branch="'+i+'">'+
+      '<span class="branch__n">'+(i+1)+'</span>'+
+      '<div class="branch__b"><b>'+esc(b.name||("Do'kon "+(i+1)))+'</b>'+(b.address?'<small>'+esc(b.address)+'</small>':'')+'</div>'+
+      (dir?'<a class="btn btn--gold btn--sm" href="'+esc(dir)+'" target="_blank" rel="noopener">Yo\'l ko\'rsatish</a>':'')+'</li>';
+  }).join("");
+  var g=geo(list[branchIdx].map);
+  $("#branchMap").innerHTML=g?'<iframe src="https://maps.google.com/maps?q='+g.lat+','+g.lng+'&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Xarita: '+esc(list[branchIdx].name||"do'kon")+'"></iframe>':"";
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest("a")) return;
+  var b=e.target.closest("[data-branch]"); if(!b) return;
+  branchIdx=+b.dataset.branch; renderBranches();
+});
 
 /* ishlar galereyasi + lightbox */
 var galIdx=0;

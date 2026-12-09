@@ -551,11 +551,10 @@
       "img": "images/kombo-05.jpg",
       "desc": "To'q kulrang / qora kombo, ofis va zal uchun",
       "imgs": [
-        "images/kombo-05.jpg",
-        "images/kombo-10.jpg"
+        "images/kombo-05.jpg"
       ],
       "name": "Kombo 05",
-      "price": 150000,
+      "price": 200000,
       "hidden": false
     },
     {
@@ -628,11 +627,11 @@
         "images/kombo-15.jpg"
       ],
       "name": "Kombo 10",
-      "price": 130000,
+      "price": 250000,
       "hidden": false
     },
     {
-      "c1": "#cfd6de",
+      "c1": "#b7c6d7",
       "c2": "#f4f6f8",
       "id": "rulon-gerb",
       "cat": "fotorulon",
@@ -642,7 +641,7 @@
         "images/rulon-gerb.jpg"
       ],
       "name": "Logotipli Foto-rulon",
-      "price": 180000,
+      "price": 250000,
       "hidden": false
     },
     {
@@ -737,17 +736,14 @@
       "hidden": false
     },
     {
-      "c1": "#bdb4a3",
+      "c1": "#583300",
       "c2": "#e8e3d8",
       "id": "plisse-eshik",
       "cat": "plisse",
-      "img": "images/eshik-plisse.jpg",
+      "img": "images/jigarrang-eshik-plisse.jpg",
       "desc": "Balkon va kirish eshiklari uchun, eshik ochilganda ham qimirlamaydi.",
       "imgs": [
-        "images/eshik-plisse.jpg",
-        "images/jigarrang-eshik-plisse.jpg",
-        "images/plisse-qora-eshik.jpg",
-        "images/plisse-zal-jigarrang.jpg"
+        "images/jigarrang-eshik-plisse.jpg"
       ],
       "name": "Eshik uchun plisse",
       "price": 145000,
@@ -811,7 +807,7 @@
         "images/setka-eshik-oq.jpg"
       ],
       "name": "Eshik uchun Setka",
-      "price": 120000,
+      "price": 200000,
       "hidden": false
     },
     {
@@ -826,678 +822,677 @@
         "images/setka-plisse-2.jpg"
       ],
       "name": "Plisse (Garmoshka) Setka",
-      "price": 180000,
+      "price": 500000,
       "hidden": false
     },
     {
-      "id": "kombo-16",
-      "cat": "zebra",
-      "name": "Kombo 16",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-16",
+      "cat": "zebra",
       "img": "images/kombo-16.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-16.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 16",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-17",
-      "cat": "zebra",
-      "name": "Kombo 17",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-17",
+      "cat": "zebra",
       "img": "images/kombo-17.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-17.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 17",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-18",
-      "cat": "zebra",
-      "name": "Kombo 18",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-18",
+      "cat": "zebra",
       "img": "images/kombo-18.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-18.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 18",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-19",
-      "cat": "zebra",
-      "name": "Kombo 19",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-19",
+      "cat": "zebra",
       "img": "images/kombo-19.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-19.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 19",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-20",
-      "cat": "zebra",
-      "name": "Kombo 20",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-20",
+      "cat": "zebra",
       "img": "images/kombo-20.jpg",
+      "desc": "Ofis uchun kulrang kombo",
       "imgs": [
         "images/kombo-20.jpg"
       ],
-      "desc": "Ofis uchun kulrang kombo",
+      "name": "Kombo 20",
+      "price": 200000,
       "hidden": false
     },
     {
-      "id": "kombo-21",
-      "cat": "zebra",
-      "name": "Kombo 21",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-21",
+      "cat": "zebra",
       "img": "images/kombo-21.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-21.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 21",
+      "price": 120000,
       "hidden": false
     },
     {
+      "c1": "#f7f3ee",
+      "c2": "#636363",
       "id": "kombo-22",
       "cat": "zebra",
-      "name": "Kombo 22",
-      "price": 120000,
-      "c1": "#8a8173",
-      "c2": "#efe9df",
-      "img": "images/kombo-22.jpg",
-      "imgs": [
-        "images/kombo-22.jpg",
-        "images/kombo-22-2.jpg"
-      ],
+      "img": "images/kombo-22-2.jpg",
       "desc": "Naqshli kombo, ko'rgazma",
+      "imgs": [
+        "images/kombo-22-2.jpg",
+        "images/kombo-22.jpg"
+      ],
+      "name": "Kombo 22",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-23",
-      "cat": "zebra",
-      "name": "Kombo 23",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-23",
+      "cat": "zebra",
       "img": "images/kombo-23.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-23.jpg",
         "images/kombo-23-2.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 23",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-24",
-      "cat": "zebra",
-      "name": "Kombo 24",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-24",
+      "cat": "zebra",
       "img": "images/kombo-24.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-24.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 24",
+      "price": 120000,
       "hidden": false
     },
     {
-      "id": "kombo-25",
-      "cat": "zebra",
-      "name": "Kombo 25",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-25",
+      "cat": "zebra",
       "img": "images/kombo-25.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-25.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 25",
+      "price": 120000,
       "hidden": false
     },
     {
-      "id": "kombo-26",
-      "cat": "zebra",
-      "name": "Kombo 26",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-26",
+      "cat": "zebra",
       "img": "images/kombo-26.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-26.jpg",
         "images/kombo-26-2.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 26",
+      "price": 120000,
       "hidden": false
     },
     {
-      "id": "kombo-27",
-      "cat": "zebra",
-      "name": "Kombo 27",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-27",
+      "cat": "zebra",
       "img": "images/kombo-27.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-27.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 27",
+      "price": 120000,
       "hidden": false
     },
     {
-      "id": "kombo-28",
-      "cat": "zebra",
-      "name": "Kombo 28",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-28",
+      "cat": "zebra",
       "img": "images/kombo-28.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-28.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 28",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "kombo-29",
-      "cat": "zebra",
-      "name": "Kombo 29",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-29",
+      "cat": "zebra",
       "img": "images/kombo-29.jpg",
+      "desc": "Rangli kombo, uzun koridor",
       "imgs": [
         "images/kombo-29.jpg"
       ],
-      "desc": "Rangli kombo, uzun koridor",
+      "name": "Kombo 29",
+      "price": 120000,
       "hidden": false
     },
     {
-      "id": "kombo-30",
-      "cat": "zebra",
-      "name": "Kombo 30",
-      "price": 120000,
       "c1": "#8a8173",
       "c2": "#efe9df",
+      "id": "kombo-30",
+      "cat": "zebra",
       "img": "images/kombo-30.jpg",
+      "desc": "Kun-tun (kombo) jalyuzi",
       "imgs": [
         "images/kombo-30.jpg"
       ],
-      "desc": "Kun-tun (kombo) jalyuzi",
+      "name": "Kombo 30",
+      "price": 250000,
       "hidden": false
     },
     {
-      "id": "dike-20",
-      "cat": "dk",
-      "name": "Dike 20",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-20",
+      "cat": "dk",
       "img": "images/dike-20.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-20.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 20",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-21",
-      "cat": "dk",
-      "name": "Dike 21",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-21",
+      "cat": "dk",
       "img": "images/dike-21.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-21.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 21",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-22",
-      "cat": "dk",
-      "name": "Dike 22",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-22",
+      "cat": "dk",
       "img": "images/dike-22.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-22.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 22",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-23",
-      "cat": "dk",
-      "name": "Dike 23",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-23",
+      "cat": "dk",
       "img": "images/dike-23.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-23.jpg",
         "images/dike-23-2.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 23",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-24",
-      "cat": "dk",
-      "name": "Dike 24",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-24",
+      "cat": "dk",
       "img": "images/dike-24.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-24.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 24",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-25",
-      "cat": "dk",
-      "name": "Dike 25",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-25",
+      "cat": "dk",
       "img": "images/dike-25.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-25.jpg",
         "images/dike-25-2.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 25",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-26",
-      "cat": "dk",
-      "name": "Dike 26",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-26",
+      "cat": "dk",
       "img": "images/dike-26.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-26.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 26",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-27",
-      "cat": "dk",
-      "name": "Dike 27",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-27",
+      "cat": "dk",
       "img": "images/dike-27.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-27.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 27",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-28",
-      "cat": "dk",
-      "name": "Dike 28",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-28",
+      "cat": "dk",
       "img": "images/dike-28.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-28.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 28",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-29",
-      "cat": "dk",
-      "name": "Dike 29",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-29",
+      "cat": "dk",
       "img": "images/dike-29.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-29.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 29",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-30",
-      "cat": "dk",
-      "name": "Dike 30",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-30",
+      "cat": "dk",
       "img": "images/dike-30.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-30.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 30",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "dike-31",
-      "cat": "dk",
-      "name": "Dike 31",
-      "price": 300000,
       "c1": "#1f2a3a",
       "c2": "#e9e6df",
+      "id": "dike-31",
+      "cat": "dk",
       "img": "images/dike-31.jpg",
+      "desc": "Dike jalyuzi, tyul bilan",
       "imgs": [
         "images/dike-31.jpg"
       ],
-      "desc": "Dike jalyuzi, tyul bilan",
+      "name": "Dike 31",
+      "price": 300000,
       "hidden": false
     },
     {
-      "id": "plisse-10",
-      "cat": "plisse",
-      "name": "Plisse 10",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-10",
+      "cat": "plisse",
       "img": "images/plisse-10.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-10.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 10",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-11",
-      "cat": "plisse",
-      "name": "Plisse 11",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-11",
+      "cat": "plisse",
       "img": "images/plisse-11.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-11.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 11",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-12",
-      "cat": "plisse",
-      "name": "Plisse 12",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-12",
+      "cat": "plisse",
       "img": "images/plisse-12.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-12.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 12",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-13",
-      "cat": "plisse",
-      "name": "Plisse 13",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-13",
+      "cat": "plisse",
       "img": "images/plisse-13.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-13.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 13",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-14",
-      "cat": "plisse",
-      "name": "Plisse 14",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-14",
+      "cat": "plisse",
       "img": "images/plisse-14.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-14.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 14",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-15",
-      "cat": "plisse",
-      "name": "Plisse 15",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-15",
+      "cat": "plisse",
       "img": "images/plisse-15.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-15.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 15",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-16",
-      "cat": "plisse",
-      "name": "Plisse 16",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-16",
+      "cat": "plisse",
       "img": "images/plisse-16.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-16.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 16",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-17",
-      "cat": "plisse",
-      "name": "Plisse 17",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-17",
+      "cat": "plisse",
       "img": "images/plisse-17.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-17.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 17",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-18",
-      "cat": "plisse",
-      "name": "Plisse 18",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-18",
+      "cat": "plisse",
       "img": "images/plisse-18.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-18.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 18",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "plisse-19",
-      "cat": "plisse",
-      "name": "Plisse 19",
-      "price": 140000,
       "c1": "#9a9690",
       "c2": "#dcd9d3",
+      "id": "plisse-19",
+      "cat": "plisse",
       "img": "images/plisse-19.jpg",
+      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
       "imgs": [
         "images/plisse-19.jpg"
       ],
-      "desc": "Plisse jalyuzi, burg'ulamasdan o'rnatiladi",
+      "name": "Plisse 19",
+      "price": 140000,
       "hidden": false
     },
     {
-      "id": "setka-ramali",
-      "cat": "setka",
-      "name": "Rangli profilli setka",
-      "price": 95000,
       "c1": "#5b5f63",
       "c2": "#dfe3e6",
+      "id": "setka-ramali",
+      "cat": "setka",
       "img": "images/setka-ramali.jpg",
+      "desc": "Oq, shefild, mokri, zalatoy dub va dub mokko profillar",
       "imgs": [
         "images/setka-ramali.jpg",
-        "images/setka-ramali-2.jpg",
         "images/setka-ramali-3.jpg"
       ],
-      "desc": "Oq, shefild, mokri, zalatoy dub va dub mokko profillar",
+      "name": "Rangli profilli setka",
+      "price": 150000,
       "hidden": false
     },
     {
-      "id": "rulon-restoran",
-      "cat": "rulon",
-      "name": "Rulon: restoran",
-      "price": 0,
       "c1": "#3e4a45",
       "c2": "#a9b3ae",
+      "id": "rulon-restoran",
+      "cat": "rulon",
       "img": "images/rulon-restoran.jpg",
+      "desc": "Restoran va ofislar uchun katta rulon pardalar",
       "imgs": [
         "images/rulon-restoran.jpg",
         "images/rulon-restoran-2.jpg",
         "images/rulon-restoran-3.jpg"
       ],
-      "desc": "Restoran va ofislar uchun katta rulon pardalar",
+      "name": "Rulon: restoran",
+      "price": 0,
       "hidden": false
     },
     {
+      "c1": "#dbdad2",
+      "c2": "#423324",
       "id": "rulon-yotoqxona",
       "cat": "rulon",
-      "name": "Rulon: yotoqxona",
-      "price": 0,
-      "c1": "#3e4a45",
-      "c2": "#a9b3ae",
       "img": "images/rulon-yotoqxona.jpg",
+      "desc": "Qorong'ilashtiruvchi (blackout) rulon",
       "imgs": [
         "images/rulon-yotoqxona.jpg"
       ],
-      "desc": "Qorong'ilashtiruvchi (blackout) rulon",
+      "name": "Rulon: yotoqxona",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "rulon-basseyn",
-      "cat": "rulon",
-      "name": "Rulon: basseyn",
-      "price": 0,
       "c1": "#3e4a45",
       "c2": "#a9b3ae",
+      "id": "rulon-basseyn",
+      "cat": "rulon",
       "img": "images/rulon-basseyn.jpg",
+      "desc": "Namlikka chidamli rulon pardalar",
       "imgs": [
         "images/rulon-basseyn.jpg",
         "images/rulon-basseyn-2.jpg",
         "images/rulon-basseyn-3.jpg"
       ],
-      "desc": "Namlikka chidamli rulon pardalar",
+      "name": "Rulon: basseyn",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "rulon-zal",
-      "cat": "rulon",
-      "name": "Rulon: katta zal",
-      "price": 0,
       "c1": "#3e4a45",
       "c2": "#a9b3ae",
+      "id": "rulon-zal",
+      "cat": "rulon",
       "img": "images/rulon-zal.jpg",
+      "desc": "Baland derazalar uchun rulon pardalar",
       "imgs": [
         "images/rulon-zal.jpg",
         "images/rulon-zal-2.jpg",
         "images/rulon-zal-3.jpg"
       ],
-      "desc": "Baland derazalar uchun rulon pardalar",
+      "name": "Rulon: katta zal",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "fotorulon-vitraj",
-      "cat": "fotorulon",
-      "name": "Fotorulon: vitraj naqsh",
-      "price": 0,
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon-vitraj",
+      "cat": "fotorulon",
       "img": "images/fotorulon-vitraj.jpg",
+      "desc": "Eshik va derazaga istalgan rasm bosiladi",
       "imgs": [
         "images/fotorulon-vitraj.jpg"
       ],
-      "desc": "Eshik va derazaga istalgan rasm bosiladi",
+      "name": "Fotorulon: vitraj naqsh",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "fotorulon-bilyard",
-      "cat": "fotorulon",
-      "name": "Fotorulon: bilyard",
-      "price": 0,
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon-bilyard",
+      "cat": "fotorulon",
       "img": "images/fotorulon-bilyard.jpg",
+      "desc": "Bilyard xonasi uchun rasmli rulon",
       "imgs": [
         "images/fotorulon-bilyard.jpg"
       ],
-      "desc": "Bilyard xonasi uchun rasmli rulon",
+      "name": "Fotorulon: bilyard",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "fotorulon-abstrakt",
-      "cat": "fotorulon",
-      "name": "Fotorulon: abstrakt",
-      "price": 0,
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon-abstrakt",
+      "cat": "fotorulon",
       "img": "images/fotorulon-abstrakt.jpg",
+      "desc": "Zamonaviy abstrakt naqsh",
       "imgs": [
         "images/fotorulon-abstrakt.jpg"
       ],
-      "desc": "Zamonaviy abstrakt naqsh",
+      "name": "Fotorulon: abstrakt",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "fotorulon-kosmos",
-      "cat": "fotorulon",
-      "name": "Bolalar xonasi: kosmos",
-      "price": 0,
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon-kosmos",
+      "cat": "fotorulon",
       "img": "images/fotorulon-kosmos.jpg",
+      "desc": "Bolalar xonasi uchun rasmli rulon",
       "imgs": [
         "images/fotorulon-kosmos.jpg"
       ],
-      "desc": "Bolalar xonasi uchun rasmli rulon",
+      "name": "Bolalar xonasi: kosmos",
+      "price": 0,
       "hidden": false
     },
     {
-      "id": "fotorulon-basketbol",
-      "cat": "fotorulon",
-      "name": "Bolalar xonasi: basketbol",
-      "price": 0,
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon-basketbol",
+      "cat": "fotorulon",
       "img": "images/fotorulon-basketbol.jpg",
+      "desc": "Bolalar xonasi uchun rasmli rulon",
       "imgs": [
         "images/fotorulon-basketbol.jpg"
       ],
-      "desc": "Bolalar xonasi uchun rasmli rulon",
+      "name": "Bolalar xonasi: basketbol",
+      "price": 0,
       "hidden": false
     }
   ],
@@ -1506,10 +1501,10 @@
     "phone": "+998 94 764-70-70",
     "mapUrl": "",
     "address": "Toshkent shahri, manzil keyin kiritiladi",
-    "heroImg": "https://ailtafcqxbmbygucwtqk.supabase.co/storage/v1/object/public/fj-images/hero-mxc108jok7f6.jpg",
+    "heroImg": "https://ailtafcqxbmbygucwtqk.supabase.co/storage/v1/object/public/fj-images/hero-mxfmkxdfe95i.jpg",
     "logoImg": "images/logo.png",
     "calcNote": "Narxlar eng arzon materialdan boshlab ko'rsatilgan. Aniq narxni usta bepul o'lchagandan keyin aytamiz.",
-    "heroText": "Plisse jalyuzi, pardalar va setkalar: o'z seximizda, sizning o'lchamingizda tayyorlanadi.",
+    "heroText": "Jalyuzi, pardalar va setkalar: o'z seximizda, sizning o'lchamingizda tayyorlanadi.",
     "storeImg": "images/dokon.jpg",
     "telegram": "https://t.me/jaluzi_famous",
     "workTime": "Har kuni 09:00 – 20:00",
@@ -1521,7 +1516,7 @@
     "leadEndpoint": "",
     "workshopText": "Barcha pardalar va jalyuzilar o'zimizning seximiz, zamonaviy uskunalarda tayyorlanadi. Jamomiz bilan uyingizga kelib bepul o'lchab beradi, tayyor mahsulotni o'zimiz  o'rnatadib beramiz ."
   },
-  "updatedAt": "2026-12-06T15:58:40.697Z",
+  "updatedAt": "2026-12-09T03:47:29.607229+00:00",
   "categories": [
     {
       "c1": "#1f2a3a",
@@ -1588,34 +1583,34 @@
       "featured": true
     },
     {
-      "id": "rulon",
-      "name": "Rulon pardalar",
-      "style": "roll",
       "c1": "#3e4a45",
       "c2": "#a9b3ae",
+      "id": "rulon",
       "img": "images/rulon-basseyn-2.jpg",
       "imgs": [
         "images/rulon-basseyn-2.jpg",
         "images/rulon-restoran.jpg",
         "images/rulon-zal-3.jpg"
       ],
-      "featured": false,
-      "price": 0
+      "name": "Rulon pardalar",
+      "price": 0,
+      "style": "roll",
+      "featured": false
     },
     {
-      "id": "fotorulon",
-      "name": "Fotoprint rulon (rasmli)",
-      "style": "roll",
       "c1": "#2a6fdb",
       "c2": "#f2f2f2",
+      "id": "fotorulon",
       "img": "images/fotorulon-basketbol.jpg",
       "imgs": [
         "images/fotorulon-basketbol.jpg",
         "images/fotorulon-kosmos.jpg",
         "images/fotorulon-vitraj.jpg"
       ],
-      "featured": false,
-      "price": 0
+      "name": "Fotoprint rulon (rasmli)",
+      "price": 0,
+      "style": "roll",
+      "featured": false
     }
   ],
   "measureTips": [
@@ -1640,5 +1635,17 @@
       "title": "Shubha bo'lsa — ustani chaqiring"
     }
   ],
-  "installVideos": []
+  "installVideos": [],
+  "branches": [
+    {
+      "name": "1-do'kon",
+      "address": "",
+      "map": "https://maps.google.com/maps?q=41.340398,69.163943&ll=41.340398,69.163943&z=16"
+    },
+    {
+      "name": "2-do'kon",
+      "address": "",
+      "map": "https://www.google.com/maps?q=41.351694,69.153527&ll=41.351694,69.153527&z=16"
+    }
+  ]
 }
