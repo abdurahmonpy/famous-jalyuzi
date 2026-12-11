@@ -56,5 +56,5 @@ Rasm `api/ai-try.js` (Vercel server funksiyasi) orqali OpenRouter'ga yuboriladi.
 3. Vercel → **Deployments** → oxirgisini **Redeploy** qiling.
 
 Ixtiyoriy sozlamalar (Environment Variables):
-- `OPENROUTER_MODEL` — model (standart `google/gemini-3.1-flash-image`).
+- `OPENROUTER_MODEL` — model (standart `google/gemini-3.1-flash-lite-image`).
 - `AI_LIMIT_PER_HOUR` — bitta mijoz soatiga necha marta yarata oladi (standart 6).

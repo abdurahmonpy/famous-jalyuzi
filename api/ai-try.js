@@ -2,11 +2,11 @@
 // OpenRouter kaliti faqat shu yerda (Vercel serverida) ishlatiladi, saytda ko'rinmaydi.
 // Vercel → Settings → Environment Variables:
 //   OPENROUTER_API_KEY  (majburiy)
-//   OPENROUTER_MODEL    (ixtiyoriy, standart: google/gemini-3.1-flash-image)
+//   OPENROUTER_MODEL    (ixtiyoriy, standart: google/gemini-3.1-flash-lite-image)
 
 const SB_URL = "https://ailtafcqxbmbygucwtqk.supabase.co";
 const SB_KEY = "sb_publishable_Ef9h4s-nKzY5Wgi9-fj78Q_qjDbjxII"; // ochiq (publishable) kalit
-const MODEL = process.env.OPENROUTER_MODEL || "google/gemini-3.1-flash-image";
+const MODEL = process.env.OPENROUTER_MODEL || "google/gemini-3.1-flash-lite-image";
 const LIMIT_PER_HOUR = Number(process.env.AI_LIMIT_PER_HOUR || 6);
 
 // toifaga qarab qanday o'rnatilishi (modelga tushunarli bo'lishi uchun inglizcha)
@@ -25,6 +25,17 @@ function limited(ip) {
   const arr = (hits.get(ip) || []).filter((t) => now - t < hour);
   if (arr.length >= LIMIT_PER_HOUR) { hits.set(ip, arr); return true; }
   arr.push(now); hits.set(ip, arr); return false;
+}
+
+// mijoz rasmining nisbatiga eng yaqin, model qo'llaydigan nisbat ("auto" hamma modelda yo'q)
+const RATIOS = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9"];
+function nearestRatio(w, h) {
+  w = Number(w); h = Number(h);
+  if (!(w > 0 && h > 0)) return "3:4";
+  const t = Math.log(w / h);
+  let best = RATIOS[0], d = 1e9;
+  for (const r of RATIOS) { const [a, b] = r.split(":").map(Number); const x = Math.abs(Math.log(a / b) - t); if (x < d) { d = x; best = r; } }
+  return best;
 }
 
 function absUrl(src, host) {
@@ -79,9 +90,8 @@ module.exports = async function handler(req, res) {
         prompt,
         n: 1,
         response_format: "b64_json",
-        output_format: "jpeg",
         resolution: "1K",
-        aspect_ratio: "auto",
+        aspect_ratio: nearestRatio(body.w, body.h),
         input_references: [
           { type: "image_url", image_url: { url: photo } },
           ...(ref ? [{ type: "image_url", image_url: { url: ref } }] : []),

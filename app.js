@@ -569,7 +569,7 @@ function aiResize(file){
     fr.onload=function(){ var im=new Image(); im.onload=function(){
       var max=1280, k=Math.min(1,max/Math.max(im.width,im.height));
       var c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
-      c.getContext("2d").drawImage(im,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.85));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); ai.w=c.width; ai.h=c.height; res(c.toDataURL("image/jpeg",.85));
     }; im.onerror=rej; im.src=fr.result; };
     fr.onerror=rej; fr.readAsDataURL(file);
   });
@@ -590,7 +590,7 @@ async function aiGenerate(){
   var ti=0; $("#aiMsg").textContent=aiTips[0];
   var tick=setInterval(function(){ ti=(ti+1)%aiTips.length; $("#aiMsg").textContent=aiTips[ti]; },6000);
   try{
-    var r=await fetch("/api/ai-try",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photo:ai.photo,productId:ai.prod})});
+    var r=await fetch("/api/ai-try",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photo:ai.photo,productId:ai.prod,w:ai.w,h:ai.h})});
     var j=await r.json().catch(function(){return {}});
     if(!r.ok||!j.image) throw new Error(j.error||("Xatolik ("+r.status+")"));
     ai.result=j.image;
