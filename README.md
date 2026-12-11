@@ -44,3 +44,17 @@ Shundan keyin har safar **faqat parol** bilan kirasiz.
 - Sozlamalarda *Ariza yuboriladigan manzil* (masalan Formspree) bo'lsa, ariza shu yerga yuboriladi.
 - Bo'sh bo'lsa, mijozda sizning Telegram'ingiz tayyor xabar bilan ochiladi.
 - Telegram ham bo'lmasa, telefon raqamingizga qo'ng'iroq ochiladi.
+
+## AI sinov («Jalyuzini o'z derazangizda ko'ring»)
+
+Mijoz derazasini suratga oladi, mahsulotni tanlaydi, AI jalyuzi o'rnatilgan rasmni yaratadi.
+Rasm `api/ai-try.js` (Vercel server funksiyasi) orqali OpenRouter'ga yuboriladi. Kalit saytda ko'rinmaydi.
+
+**Sozlash (bir marta):**
+1. https://openrouter.ai/keys → **Create key**. Xavfsizlik uchun kalitga oylik **limit** qo'ying (masalan 10$).
+2. Vercel → loyiha → **Settings → Environment Variables** → `OPENROUTER_API_KEY` = kalit → Save.
+3. Vercel → **Deployments** → oxirgisini **Redeploy** qiling.
+
+Ixtiyoriy sozlamalar (Environment Variables):
+- `OPENROUTER_MODEL` — model (standart `google/gemini-3.1-flash-image`).
+- `AI_LIMIT_PER_HOUR` — bitta mijoz soatiga necha marta yarata oladi (standart 6).
