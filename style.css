@@ -551,3 +551,5 @@ body.noscroll{overflow:hidden}
 @media (max-width:640px){ .ai__btn{width:100%} .ai__prods{grid-template-columns:repeat(3,1fr);max-height:300px} .ai__acts .btn{width:100%} }
 .btn--green{background:var(--green);color:var(--gold-soft)}
 .btn--green:hover{background:var(--green-2)}
+.ai__prods{grid-auto-rows:max-content;align-content:start}
+.ai__prod{min-height:0;height:auto}
