@@ -23,6 +23,7 @@
     <nav class="nav" id="nav">
       <a href="#katalog">Katalog</a>
       <a href="#kalkulyator">Kalkulyator</a>
+      <a href="#ai" class="nav__ai">✨ AI sinov</a>
       <a href="#ishlar">Ishlarimiz</a>
       <a href="#videolar" hidden>Videolar</a>
       <a href="#dokon">Do'kon</a>
@@ -103,6 +104,57 @@
           <button type="button" class="btn btn--gold" id="cOrder">Shu hisob bilan buyurtma</button>
         </div>
         <p class="cnote" id="cNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ai" id="ai">
+    <div class="wrap">
+      <span class="kicker center-block">✨ Yangi · Sun'iy intellekt</span>
+      <h2 class="h2 center" data-txt="aiTitle">Jalyuzini o'z derazangizda ko'ring</h2>
+      <p class="sub center" data-txt="aiSub">Derazangizni suratga oling, modelni tanlang — AI 20–40 soniyada natijani ko'rsatadi.</p>
+
+      <div class="ai__grid">
+        <div class="ai__step">
+          <div class="ai__h"><i>1</i><b>Derazangiz rasmi</b></div>
+          <label class="ai__drop" id="aiDrop">
+            <input type="file" accept="image/*" id="aiFile" hidden>
+            <img id="aiPhoto" alt="Sizning derazangiz" hidden>
+            <span class="ai__ph" id="aiPh">
+              <svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8-3h-3.2l-1.8-2H9L7.2 6H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-8 13a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/></svg>
+              <b>Rasmga oling yoki yuklang</b>
+              <small>Derazani to'liq va to'g'ridan oling, xona yorug' bo'lsin</small>
+            </span>
+          </label>
+          <button type="button" class="btn btn--line btn--sm" id="aiRetake" hidden>Boshqa rasm</button>
+        </div>
+
+        <div class="ai__step">
+          <div class="ai__h"><i>2</i><b>Jalyuzini tanlang</b></div>
+          <div class="ai__chips" id="aiChips"></div>
+          <div class="ai__prods" id="aiProds"></div>
+        </div>
+      </div>
+
+      <div class="ai__go">
+        <button type="button" class="btn btn--gold ai__btn" id="aiGo" disabled>✨ Derazamda ko'rish</button>
+        <p class="ai__msg" id="aiMsg"></p>
+      </div>
+
+      <div class="ai__result" id="aiResult" hidden>
+        <div class="ai__cmp" id="aiCmp">
+          <img id="aiAfter" alt="AI natija">
+          <img id="aiBefore" alt="Avvalgi holat" class="ai__before">
+          <span class="ai__tag ai__tag--l">Avval</span><span class="ai__tag ai__tag--r">Keyin</span>
+          <input type="range" min="0" max="100" value="50" id="aiRange" aria-label="Avval / keyin">
+          <span class="ai__line" id="aiLine"></span>
+        </div>
+        <div class="ai__acts">
+          <button type="button" class="btn btn--gold" id="aiOrder">Shu jalyuzini buyurtma qilish</button>
+          <a class="btn btn--line" id="aiSave" download="famous-jalyuzi-ai.jpg">⬇ Rasmni saqlash</a>
+          <button type="button" class="btn btn--line" id="aiAgain">Boshqa model bilan</button>
+        </div>
+        <p class="ai__note">Rasm AI tomonidan yaratilgan va taxminiy. Aniq ko'rinishni usta namunalar bilan ko'rsatadi.</p>
       </div>
     </div>
   </section>
@@ -283,6 +335,7 @@
         <div class="dmodal__acts">
           <button type="button" class="btn btn--gold" id="dOrder">Buyurtma berish</button>
           <button type="button" class="btn btn--line" id="dToCalc">Kalkulyatorda ochish</button>
+          <button type="button" class="btn btn--green dmodal__ai" id="dToAi">✨ O'z derazamda ko'rish (AI)</button>
         </div>
       </div>
     </div>

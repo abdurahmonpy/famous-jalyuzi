@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/ai-try.js": { "maxDuration": 60 }
+  }
+}

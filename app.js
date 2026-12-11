@@ -540,7 +540,85 @@ function closeDetail(fromHistory){
 }
 window.addEventListener("popstate",function(){ closeDetail(true); });
 
-function renderAll(){ renderHero(); renderFeatured(); renderChips(); renderGrid(); renderCalc(); renderGallery(); renderSteps(); renderVideos(); renderContacts(); renderAreas(); renderTexts(); }
+/* ================= AI: jalyuzini o'z derazangizda ko'rish =================
+   Rasm serverdagi /api/ai-try ga yuboriladi (OpenRouter kaliti faqat serverda). */
+var ai={photo:"",prod:null,cat:"all",busy:false,result:""};
+function aiProducts(){ return visible().filter(function(p){ return prodImgs(p).length; }); }
+function renderAI(){
+  if(!$("#ai")) return;
+  var list=aiProducts();
+  $("#ai").hidden=!list.length;
+  var nl=$('.nav a[href="#ai"]'); if(nl) nl.hidden=!list.length;
+  var used=(D.categories||[]).filter(function(c){ return list.some(function(p){return p.cat===c.id}); });
+  if(ai.cat!=="all" && !used.some(function(c){return c.id===ai.cat})) ai.cat="all";
+  $("#aiChips").innerHTML='<button type="button" class="chip'+(ai.cat==="all"?" on":"")+'" data-aicat="all">Barchasi</button>'+
+    used.map(function(c){ return '<button type="button" class="chip'+(ai.cat===c.id?" on":"")+'" data-aicat="'+esc(c.id)+'">'+esc(c.name)+'</button>'; }).join("");
+  $("#aiProds").innerHTML=list.filter(function(p){ return ai.cat==="all"||p.cat===ai.cat; }).map(function(p){
+    return '<button type="button" class="ai__prod'+(ai.prod===p.id?" on":"")+'" data-aiprod="'+esc(p.id)+'" title="'+esc(p.name)+'">'+
+      '<img src="'+esc(prodImgs(p)[0])+'" alt="" loading="lazy"><span>'+esc(p.name)+'</span></button>';
+  }).join("");
+  aiReady();
+}
+function aiReady(){
+  $("#aiGo").disabled=ai.busy||!ai.photo||!ai.prod;
+  if(!ai.busy) $("#aiMsg").textContent=!ai.photo?"1-qadam: derazangiz rasmini yuklang":!ai.prod?"2-qadam: jalyuzini tanlang":"Tayyor! «Derazamda ko'rish» ni bosing";
+}
+function aiResize(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onload=function(){ var im=new Image(); im.onload=function(){
+      var max=1280, k=Math.min(1,max/Math.max(im.width,im.height));
+      var c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); res(c.toDataURL("image/jpeg",.85));
+    }; im.onerror=rej; im.src=fr.result; };
+    fr.onerror=rej; fr.readAsDataURL(file);
+  });
+}
+$("#aiFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  aiResize(f).then(function(d){
+    ai.photo=d; $("#aiPhoto").src=d; $("#aiPhoto").hidden=false; $("#aiPh").hidden=true; $("#aiRetake").hidden=false;
+    $("#aiDrop").classList.add("has"); aiReady();
+  }).catch(function(){ $("#aiMsg").textContent="Rasmni o'qib bo'lmadi, boshqa rasm tanlang"; });
+  e.target.value="";
+});
+$("#aiRetake").addEventListener("click",function(){ $("#aiFile").click(); });
+var aiTips=["Derazangiz o'rganilmoqda...","Jalyuzi o'lchamga moslanmoqda...","Yorug'lik va soyalar qo'shilmoqda...","Oxirgi tekkizishlar..."];
+async function aiGenerate(){
+  if(ai.busy||!ai.photo||!ai.prod) return;
+  ai.busy=true; aiReady(); $("#aiGo").classList.add("busy"); $("#aiGo").textContent="⏳ Yaratilmoqda...";
+  var ti=0; $("#aiMsg").textContent=aiTips[0];
+  var tick=setInterval(function(){ ti=(ti+1)%aiTips.length; $("#aiMsg").textContent=aiTips[ti]; },6000);
+  try{
+    var r=await fetch("/api/ai-try",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({photo:ai.photo,productId:ai.prod})});
+    var j=await r.json().catch(function(){return {}});
+    if(!r.ok||!j.image) throw new Error(j.error||("Xatolik ("+r.status+")"));
+    ai.result=j.image;
+    $("#aiBefore").src=ai.photo; $("#aiAfter").src=j.image; $("#aiSave").href=j.image;
+    $("#aiResult").hidden=false; aiCmp(50); $("#aiRange").value=50;
+    $("#aiMsg").textContent="Tayyor ✓ Chiziqni suring: avval / keyin";
+    setTimeout(function(){ $("#aiResult").scrollIntoView({behavior:"smooth",block:"center"}); },100);
+  }catch(e){ $("#aiMsg").textContent="Bo'lmadi: "+(e.message||e)+". Qayta urinib ko'ring"; }
+  clearInterval(tick); ai.busy=false; $("#aiGo").classList.remove("busy"); $("#aiGo").textContent="✨ Derazamda ko'rish"; $("#aiGo").disabled=!ai.photo||!ai.prod;
+}
+function aiCmp(v){ $("#aiBefore").style.clipPath="inset(0 "+(100-v)+"% 0 0)"; $("#aiLine").style.left=v+"%"; }
+$("#aiRange").addEventListener("input",function(e){ aiCmp(+e.target.value); });
+$("#aiGo").addEventListener("click",aiGenerate);
+$("#aiAgain").addEventListener("click",function(){ $("#aiProds").scrollIntoView({behavior:"smooth",block:"center"}); });
+$("#aiOrder").addEventListener("click",function(){
+  var p=visible().filter(function(x){return x.id===ai.prod})[0];
+  openOrder(p?("AI sinov: "+(catOf(p.cat).name||"")+" — "+p.name):"AI sinov");
+});
+document.addEventListener("click",function(e){
+  var c=e.target.closest("[data-aicat]"); if(c){ ai.cat=c.dataset.aicat; renderAI(); return; }
+  var p=e.target.closest("[data-aiprod]"); if(p){ ai.prod=p.dataset.aiprod; $$(".ai__prod").forEach(function(b){ b.classList.toggle("on",b===p); }); aiReady(); return; }
+  if(e.target.id==="dToAi" && detailProd){
+    ai.prod=detailProd.id; ai.cat=detailProd.cat; closeDetail(); renderAI();
+    setTimeout(function(){ $("#ai").scrollIntoView({behavior:"smooth"}); },150);
+  }
+});
+
+function renderAll(){ renderHero(); renderFeatured(); renderChips(); renderGrid(); renderCalc(); renderAI(); renderGallery(); renderSteps(); renderVideos(); renderContacts(); renderAreas(); renderTexts(); }
 
 /* buyurtma oynasi */
 var modal=$("#modal");
